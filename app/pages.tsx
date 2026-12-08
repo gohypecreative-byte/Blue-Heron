@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articles, careers, development, navigation, promise, register, roles, services, tagline, values } from "./content";
+import { articles, careers, development, navigation, promise, register, roles, serviceAnchor, services, servicesIntroduction, tagline, values } from "./content";
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
 import { Arrow, Button, Intro, Photo, Section, TextCards } from "./site";
@@ -27,8 +27,8 @@ export function Services() {
     ["Commercial tenants", "Pre-commitment and fit-out for upcoming commercial space.", "Enquire", "/contact"],
   ];
   return <>
-    <Intro label="Services" title="From site to settlement, under one roof"><p className="lead">We develop residential and commercial projects end to end, and partner with landowners and investors who share our long view.</p></Intro>
-    <Section tone="muted"><div className="grid cols-3">{services.map(([title, copy, ...list], index) => <article className="panel" key={title}><div className="eyebrow">0{index + 1}</div><h3>{title}</h3><p>{copy}</p><ul>{list.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div></Section>
+    <Intro label="Services" title="From site to settlement, under one roof"><p className="lead">{servicesIntroduction}</p></Intro>
+    <Section tone="muted"><div className="grid cols-3">{services.map(([title, copy, ...list], index) => <article className="panel service-detail" id={serviceAnchor(title)} key={title}><div className="eyebrow">0{index + 1}</div><h3>{title}</h3><p>{copy}</p><ul>{list.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div></Section>
     <Section><div className="split top"><div><h2>Who we work with</h2><p>Every engagement starts with a conversation and a clear, written scope.</p></div><div className="grid cols-2">{audiences.map(([title, copy, action, href]) => <article className="line-card" key={title}><h3>{title}</h3><p>{copy}</p><Arrow href={href}>{action}</Arrow></article>)}</div></div></Section>
     <Section tone="blue" className="cta"><h2>{promise}</h2><Button href="/contact" style="light">Discuss your project</Button></Section>
   </>;
@@ -46,7 +46,7 @@ export function Interiors() {
     ["Flooring & joinery", "[Flooring and robe inclusions]"], ["Lighting & outdoor", "[Lighting, BBQ and outdoor kitchen inclusions]"],
   ];
   return <>
-    <Section className="hero interiors-hero"><div className="split"><div><div className="eyebrow">Interiors</div><h1>Considered inside and out</h1><p className="lead">Interiors are planned alongside the architecture, not after it. Light, storage, materials and flow are resolved early, so every Blue Heron home feels finished on the day you move in.</p><Button href={register}>See it on a walkthrough</Button></div><Photo name="harbour" alt="White stone kitchen with pale oak joinery" className="warm" eager /></div></Section>
+    <Section className="hero interiors-hero"><div className="split"><div><div className="eyebrow">Interiors</div><h1>Considered inside and out</h1><p className="lead">Interiors are planned alongside the architecture, not after it. Light, storage, materials and flow are resolved early, so every Blue Heron home feels finished on the day you move in.</p><Button href={register}>See it on a walkthrough</Button></div><Photo name="banner-interiors-page" alt="White stone kitchen and dining area with pale oak joinery" className="warm" eager quality={90} /></div></Section>
     <Section tone="muted"><h2>Three schemes, rooted in place</h2><p>Each scheme draws on an Australian landscape. Choose one as-is, or use it as a starting point.</p><SchemeExplorer /></Section>
     <Section><h2>Your selections journey</h2><TextCards items={selection} /><div className="grid cols-4 inclusions">{inclusions.map(([title, copy]) => <article className="panel muted" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></Section>
   </>;
@@ -80,7 +80,7 @@ export function Sell() {
 
 export function Careers() {
   return <>
-    <Section className="hero"><div className="split"><div><div className="eyebrow">Careers</div><h1>Build something you’re proud to drive past</h1><p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p></div><Photo name="team" alt="Illustrative image of construction professionals reviewing plans on site" eager /></div></Section>
+    <Section className="hero"><div className="split"><div><div className="eyebrow">Careers</div><h1>Build something you’re proud to drive past</h1><p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p></div><Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" eager quality={90} /></div></Section>
     <Section tone="muted"><h2>Why join Blue Heron</h2><TextCards items={careers} /></Section>
     <Section><h2>Current openings</h2>{[1, 2].map((number) => <div key={number} className="opening"><div><h3>[Role title]</h3><p>[Location] · [Full-time]</p></div><Arrow href="#expression-of-interest">Apply</Arrow></div>)}<p>Roles we regularly hire for:</p><ul className="tags">{roles.map((role) => <li key={role}>{role}</li>)}</ul></Section>
     <Section tone="muted" id="expression-of-interest"><div className="narrow"><h2>Send an expression of interest</h2><p>No suitable role listed? Tell us about yourself and we’ll be in touch when something fits.</p><div className="panel"><EnquiryForm kind="careers" /></div></div></Section>
@@ -96,7 +96,7 @@ export function Contact() {
 export function Journal() {
   const featured = articles[0];
   return <>
-    <Section className="intro journal"><div className="eyebrow">The journal</div><h1>Insights on building, buying and belonging</h1><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name={featured.image} alt="Illustrative render of terrace homes in Castle Hill" eager /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[DATE] · 6 min read</p></div></div></Section>
+    <Section className="intro journal"><div className="eyebrow">The journal</div><h1>Insights on building, buying and belonging</h1><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name="banner-journal" alt="Illustrative Sydney street lined with brick terraces" eager quality={90} /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[DATE] · 6 min read</p></div></div></Section>
     <Section tone="muted"><ArticleCards /></Section>
     <Section tone="blue" className="cta"><div><h2>Get the journal in your inbox</h2><p>New articles and early project news, once a month.</p></div><EnquiryForm kind="journal" /></Section>
   </>;

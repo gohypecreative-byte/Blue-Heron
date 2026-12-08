@@ -9,12 +9,12 @@ export function Section({ children, tone = "", className = "", id }: { children:
   return <section id={id} className={["section", tone, className].join(" ")}><div className="wrap">{children}</div></section>;
 }
 
-export function Photo({ name, alt = "", className = "", eager = false, sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 50vw, 640px" }: { name?: string; alt?: string; className?: string; eager?: boolean; sizes?: string }) {
-  return <div className={"photo " + className}>{name && <Image src={"/images/" + name + ".webp"} alt={alt} fill sizes={sizes} preload={eager} />}</div>;
+export function Photo({ name, alt = "", className = "", eager = false, sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 50vw, 640px", quality }: { name?: string; alt?: string; className?: string; eager?: boolean; sizes?: string; quality?: number }) {
+  return <div className={"photo " + className}>{name && <Image src={"/images/" + name + ".webp"} alt={alt} fill sizes={sizes} quality={quality} preload={eager} />}</div>;
 }
 
-export function Button({ href, children, style = "" }: { href: string; children: ReactNode; style?: string }) {
-  return <Link className={"button " + style} href={href}>{children}</Link>;
+export function Button({ href, children, style = "", ariaLabel }: { href: string; children: ReactNode; style?: string; ariaLabel?: string }) {
+  return <Link className={"button " + style} href={href} aria-label={ariaLabel}>{children}</Link>;
 }
 
 export function Arrow({ href, children }: { href: string; children: ReactNode }) {

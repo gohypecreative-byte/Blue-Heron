@@ -1,0 +1,77 @@
+﻿export const navigation = [
+  ["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Interiors", "/interiors"],
+  ["Projects", "/projects"], ["Careers", "/careers"], ["Blog", "/blog"], ["Contact", "/contact"],
+];
+
+export const tagline = "Australia isn’t just where we live, it’s who we are!";
+export const promiseLines = ["We don’t just build where you live", "We build how you live"] as const;
+export const promise = promiseLines.join(". ");
+export const register = "/register-interest";
+
+export const projects = [
+  { slug: "anavrin", name: "Anavrin", status: "Current", location: "Castle Hill · Terrace homes", description: "One house block reimagined as three terrace homes, each with its own walls and roof.", image: "anavrin", actions: ["View project", "Book a walkthrough"] },
+  { slug: "cadmore", name: "Cadmore", status: "In approvals", location: "Castle Hill · Multi-storey terraces", description: "Three multi-storey terrace homes under the NSW low and mid-rise housing provisions.", image: "cadmore", actions: ["Register interest"] },
+  { slug: "windradyne", name: "Windradyne", status: "Current", location: "Bathurst · New homes", description: "A collection of six new homes, from single-storey French provincial to Nordic-inspired facades.", image: "windradyne", actions: ["Register interest", "Book a walkthrough"] },
+  { slug: "fishbourne", name: "Fishbourne", status: "Upcoming", location: "Castle Hill Showground precinct · Terrace homes", description: "Terrace homes planned close to Castle Hill Showground Metro.", image: "fishbourne", actions: ["Register early interest"] },
+  { slug: "dawmere", name: "Dawmere", status: "Upcoming", location: "Castle Hill · [PROJECT TYPE]", description: "[One-line description to be confirmed]", actions: ["Register early interest"] },
+  ...[1, 2, 3].map((number) => ({
+    slug: "completed-project-" + number, name: "[Completed project " + number + "]", status: "Completed",
+    location: "[Suburb] · [Type]", description: "[Short description, year completed, number of homes]", actions: ["View project"], image: undefined,
+  })),
+];
+
+export const articles = [
+  { slug: "terraces-in-the-hills", category: "Planning & approvals", title: "Terraces in The Hills: what the NSW low and mid-rise reforms mean for buyers", summary: "How new housing provisions are opening up terrace homes on blocks that once held a single house.", image: "anavrin" },
+  { slug: "buying-off-the-plan", category: "Buying", title: "Buying off the plan: what to look for in a walkthrough", summary: "Questions to ask, documents to request and details that are easy to miss.", image: "harbour" },
+  { slug: "da-or-cdc", category: "Planning & approvals", title: "DA or CDC? Choosing the right approval pathway", summary: "When complying development saves months, and when a DA is the better route." },
+  { slug: "double-brick-or-hebel", category: "Building", title: "Double brick or Hebel? How we choose party walls", summary: "Acoustics, fire rating and buildability in terrace homes." },
+  { slug: "building-in-bathurst", category: "Regional NSW", title: "Why we’re building in Bathurst", summary: "Lifestyle, value and growth on the Central Tablelands.", image: "windradyne" },
+  { slug: "interior-schemes", category: "Interiors", title: "Harbour, Sandstone, Tableland: designing schemes rooted in place", summary: "How Australian landscapes shape our interior palettes." },
+  { slug: "put-and-call-options", category: "Landowners", title: "Put and call options explained for landowners", summary: "How an option works, and why it can let you stay until approval." },
+];
+
+export const homeServices = [
+  ["Residential", "Terraces, townhouses and new homes, planned around the way families actually live.", "anavrin", "Illustrative row of Sydney terrace homes"],
+  ["Commercial", "Workplaces and mixed-use buildings that add value to their street and suburb.", "service-commercial", "Illustrative neighbourhood mixed-use building"],
+  ["Land & partnerships", "Flexible site acquisitions, including options that settle after approval.", "service-land", "Illustrative aerial view of a development site in a leafy suburb"],
+  ["Interiors", "Curated schemes and selections so every home feels finished on day one.", "harbour", "Kitchen with a white stone island and pale timber cabinetry"],
+];
+
+export const development = [
+  ["Find", "Site search, due diligence and flexible acquisition."],
+  ["Plan", "Feasibility, zoning and the right DA or CDC pathway."],
+  ["Design", "Architecture, engineering and interiors in one brief."],
+  ["Build", "Construction managed against program and quality."],
+  ["Deliver", "Handover, warranty and aftercare for every owner."],
+];
+
+export const services = [
+  ["Residential development", "Homes designed for how people live now, in locations with lasting appeal.", "Terrace and townhouse developments", "Multi-dwelling housing", "New homes and house-and-land"],
+  ["Commercial development", "Buildings that work hard for owners, tenants and the street around them.", "Mixed-use and shop-top housing", "Small-format commercial and retail", "[Other commercial project types]"],
+  ["Land acquisition & partnerships", "Flexible ways to bring a site to market, structured around the landowner.", "Outright purchase", "Put and call options that settle after approval", "Joint ventures and site amalgamation"],
+  ["Planning & approvals", "The right approval pathway, prepared thoroughly the first time.", "Feasibility and yield studies", "Development applications (DA)", "Complying development certificates (CDC)"],
+  ["Construction & project management", "Delivered with our sister building company, myABODE Projects.", "Program and cost control", "Quality inspections at every stage", "Handover, warranty and aftercare"],
+  ["Interiors & selections", "Curated schemes and one-on-one selections for a home that feels complete.", "Designer interior schemes", "Kitchen, bathroom and joinery selections", "Lighting and finishes guidance"],
+];
+
+export const values = [
+  ["Patience", "We wait for the right site and the right design rather than rushing to market."],
+  ["Precision", "Compliance, engineering and finishes are checked and documented at every stage."],
+  ["Belonging", "We live in the communities we build in, and design for the people who’ll call them home."],
+  ["Straight talk", "Clear contracts, honest timelines and a direct line to the people making decisions."],
+];
+
+export const careers = [
+  ["Real responsibility", "Small team, direct access to decision makers, and work you can point to."],
+  ["Site to boardroom", "See projects from acquisition and approvals through to handover."],
+  ["Grow with us", "Apprenticeships, training and support for further study."],
+  ["Safety first", "Everyone goes home safe, every day. No exceptions."],
+];
+
+export const roles = ["Site supervisors", "Project managers", "Development managers", "Estimators", "Carpenters & apprentices", "Contracts administrators", "Office & accounts"];
+
+export const walkthroughs = ["Digital walkthrough", "In-person walkthrough"];
+
+export function registrationFor(project: string) {
+  return register + "?project=" + encodeURIComponent(project);
+}

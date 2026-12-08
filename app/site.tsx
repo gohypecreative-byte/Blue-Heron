@@ -1,0 +1,47 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { register, tagline } from "./content";
+
+export { Header } from "./header";
+
+export function Section({ children, tone = "", className = "", id }: { children: ReactNode; tone?: string; className?: string; id?: string }) {
+  return <section id={id} className={["section", tone, className].join(" ")}><div className="wrap">{children}</div></section>;
+}
+
+export function Photo({ name, alt = "", className = "", eager = false, sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 50vw, 640px" }: { name?: string; alt?: string; className?: string; eager?: boolean; sizes?: string }) {
+  return <div className={"photo " + className}>{name && <Image src={"/images/" + name + ".webp"} alt={alt} fill sizes={sizes} preload={eager} />}</div>;
+}
+
+export function Button({ href, children, style = "" }: { href: string; children: ReactNode; style?: string }) {
+  return <Link className={"button " + style} href={href}>{children}</Link>;
+}
+
+export function Arrow({ href, children }: { href: string; children: ReactNode }) {
+  return <Link href={href} className="arrow">{children} →</Link>;
+}
+
+export function Intro({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
+  return <Section className="intro"><div className="eyebrow">{label}</div><h1>{title}</h1>{children}</Section>;
+}
+
+export function TextCards({ items, count = 4 }: { items: string[][]; count?: number }) {
+  return <div className={"grid cols-" + count}>{items.map(([title, copy]) => <article className="line-card" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>;
+}
+
+export function Footer() {
+  const columns = [
+    ["Explore", ["About us", "/about"], ["Services", "/services"], ["Interiors", "/interiors"], ["Blog", "/blog"]],
+    ["Projects", ["Current", "/projects?status=current"], ["Upcoming", "/projects?status=upcoming"], ["Completed", "/projects?status=completed"], ["Book a walkthrough", register]],
+    ["Company", ["Sell your site", "/sell-your-site"], ["Careers", "/careers"], ["Contact us", "/contact"], ["Sitemap", "/sitemap"]],
+  ] as const;
+  return <footer><div className="wrap">
+    <h2>{tagline}</h2>
+    <div className="grid cols-4 footer-grid">
+      {columns.map(([label, ...links]) => <div key={label}><h3 className="eyebrow">{label}</h3>{links.map(([text, href]) => <Link href={href} key={text}>{text}</Link>)}</div>)}
+      <div><h3 className="eyebrow">Contact</h3><span>[OFFICE ADDRESS], NSW</span><span>[PHONE]</span><span>[EMAIL]@blueheron.com.au</span></div>
+    </div>
+    <p className="acknowledgement">Blue Heron acknowledges the Traditional Custodians of the lands on which we live, work and build, and pays respect to Elders past and present.</p>
+    <div className="footer-base"><span>© 2026 Blue Heron Developments Pty Ltd · ABN [ABN]</span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-of-use">Terms of use</Link></div></div>
+  </div></footer>;
+}

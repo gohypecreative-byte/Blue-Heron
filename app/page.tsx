@@ -2,7 +2,9 @@ import { register } from "./content";
 import { ArticleCards, ProjectExplorer } from "./explorers";
 import { HeroReveal } from "./hero-reveal";
 import { HeroVideo } from "./hero-video";
+import { HomeFaq } from "./home-faq";
 import { HomeInteriors } from "./home-interiors";
+import { HomeReviews } from "./home-reviews";
 import { ServiceCards } from "./service-cards";
 import { SydneyBanner } from "./sydney-banner";
 import { WhatWeDo } from "./what-we-do";
@@ -39,6 +41,8 @@ export default function Home() {
     <SydneyBanner>
       <Photo name="banner-sydney" className="sydney-banner-image" sizes="100vw" />
     </SydneyBanner>
+    <HomeFaq />
+    <HomeReviews />
     <Section tone="muted" className="home-journal"><div className="section-head"><h2>From the journal</h2><Arrow href="/blog">All articles</Arrow></div><ArticleCards home /></Section>
   </main>;
 }

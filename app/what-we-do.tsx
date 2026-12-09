@@ -8,7 +8,7 @@ import { serviceAnchor, services, servicesIntroduction } from "./content";
 import { Button, Photo } from "./site";
 
 const panels = [
-  { service: services[0], image: "banner-residential", alt: "Illustrative Sydney terrace homes with brick porches and native planting" },
+  { service: services[0], image: "what-we-do-residential", alt: "Illustrative Sydney terrace homes with pale brick, timber screens and native planting" },
   { service: services[1], image: "banner-commercial", alt: "Illustrative mixed-use building on a Sydney street corner" },
   { service: services[2], image: "banner-land", alt: "Illustrative aerial view of an open site near Bathurst", href: "/sell-your-site" },
   { service: services[5], image: "banner-interiors", alt: "Contemporary living room and kitchen overlooking an Australian garden", href: "/interiors" },
@@ -51,7 +51,7 @@ export function WhatWeDo() {
 
       gsap.fromTo(view, { "--entry-inset": "38%" }, {
         "--entry-inset": "17%", ease: "none",
-        scrollTrigger: { trigger: stage, start: "top 85%", end: "top top", scrub: true },
+        scrollTrigger: { trigger: stage, start: "top 72%", end: "top top", scrub: 0.65 },
       });
 
       const slideshow = gsap.timeline({
@@ -61,7 +61,7 @@ export function WhatWeDo() {
           start: "top top",
           end: () => "+=" + window.innerHeight * 2.25,
           pin: true,
-          scrub: true,
+          scrub: 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -94,7 +94,7 @@ export function WhatWeDo() {
       <div className="wrap what-we-do-view">
         <div className="what-we-do-track">
           {panels.map(({ service: [title, description], image, alt, href }) => <article className="what-we-do-panel" key={title}>
-            <Photo name={image} alt={alt} sizes="100vw" quality={90} />
+            <Photo name={image} alt={alt} sizes="(prefers-reduced-motion: reduce) and (min-width: 701px) 44vw, 100vw" />
             <div className="what-we-do-caption">
               <h3>{title}</h3>
               <p>{description}</p>

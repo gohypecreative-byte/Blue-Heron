@@ -33,7 +33,7 @@ export function ServiceCards() {
           start: "top top",
           end: () => "+=" + window.innerHeight * 1.5,
           pin: true,
-          scrub: 0.9,
+          scrub: 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },

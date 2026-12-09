@@ -5,7 +5,7 @@ const interiors = [
     title: "Kitchens",
     image: "anavrin-gallery-kitchen",
     alt: "Stone kitchen island with timber cabinetry and garden views",
-    description: "Explore worktops, cabinetry and layouts that make everyday cooking and entertaining easier.",
+    description: "Explore benchtops, cabinetry and layouts that make everyday cooking and entertaining easier.",
   },
   {
     title: "Bathrooms",

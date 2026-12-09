@@ -11,7 +11,7 @@ export const register = "/register-interest";
 export const projects = [
   { slug: "anavrin", name: "Anavrin", status: "Current", location: "Castle Hill · Terrace homes", description: "One house block reimagined as three terrace homes, each with its own walls and roof.", image: "anavrin", actions: ["View project", "Book a walkthrough"] },
   { slug: "cadmore", name: "Cadmore", status: "In approvals", location: "Castle Hill · Multi-storey terraces", description: "Three multi-storey terrace homes under the NSW low and mid-rise housing provisions.", image: "cadmore", actions: ["Register interest"] },
-  { slug: "windradyne", name: "Windradyne", status: "Current", location: "Bathurst · New homes", description: "A collection of six new homes, from single-storey French provincial to Nordic-inspired facades.", image: "windradyne", actions: ["Register interest", "Book a walkthrough"] },
+  { slug: "windradyne", name: "Windradyne", status: "Current", location: "Bathurst · New homes", description: "A collection of six new homes, from single-storey French provincial to Nordic-inspired façades.", image: "windradyne", actions: ["Register interest", "Book a walkthrough"] },
   { slug: "fishbourne", name: "Fishbourne", status: "Upcoming", location: "Castle Hill Showground precinct · Terrace homes", description: "Terrace homes planned close to Castle Hill Showground Metro.", image: "fishbourne", actions: ["Register early interest"] },
   { slug: "dawmere", name: "Dawmere", status: "Upcoming", location: "Castle Hill · [PROJECT TYPE]", description: "[One-line description to be confirmed]", actions: ["Register early interest"] },
   ...[1, 2, 3].map((number) => ({

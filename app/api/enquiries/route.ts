@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const value = data.get(label);
     if (type === "file") {
       if (!(value instanceof File) || !value.size || value.size > 5_000_000 || !/\.(pdf|docx?)$/i.test(value.name)) {
-        return fail("Please attach a PDF or Word resume under 5 MB.");
+        return fail("Please attach your CV as a PDF or Word document no larger than 5 MB.");
       }
       record[label] = { name: value.name, content: Buffer.from(await value.arrayBuffer()).toString("base64") };
       continue;

@@ -82,14 +82,14 @@ export function Careers() {
   return <>
     <Section className="hero"><div className="split"><div><div className="eyebrow">Careers</div><h1>Build something you’re proud to drive past</h1><p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p></div><Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" eager quality={90} /></div></Section>
     <Section tone="muted"><h2>Why join Blue Heron</h2><TextCards items={careers} /></Section>
-    <Section><h2>Current openings</h2>{[1, 2].map((number) => <div key={number} className="opening"><div><h3>[Role title]</h3><p>[Location] · [Full-time]</p></div><Arrow href="#expression-of-interest">Apply</Arrow></div>)}<p>Roles we regularly hire for:</p><ul className="tags">{roles.map((role) => <li key={role}>{role}</li>)}</ul></Section>
+    <Section><h2>Current vacancies</h2>{[1, 2].map((number) => <div key={number} className="opening"><div><h3>[Role title]</h3><p>[Location] · [Full-time]</p></div><Arrow href="#expression-of-interest">Apply</Arrow></div>)}<p>Roles we regularly recruit for</p><ul className="tags">{roles.map((role) => <li key={role}>{role}</li>)}</ul></Section>
     <Section tone="muted" id="expression-of-interest"><div className="narrow"><h2>Send an expression of interest</h2><p>No suitable role listed? Tell us about yourself and we’ll be in touch when something fits.</p><div className="panel"><EnquiryForm kind="careers" /></div></div></Section>
   </>;
 }
 
 export function Contact() {
   return <Section tone="muted" className="hero"><div className="split top form-split"><div><div className="eyebrow">Contact us</div><h1>Let’s start a conversation</h1><p className="lead">Buying, selling land, partnering or joining the team, we’ll put you straight through to the right person.</p>
-    <dl className="contact-details">{[["Call", "[PHONE]"], ["Email", "[EMAIL]@blueheron.com.au"], ["Office", "[OFFICE ADDRESS], NSW"], ["Hours", "Mon–Fri [9am–5pm] · Sat by appointment"]].map(([label, value]) => <div key={label}><dt className="eyebrow">{label}</dt><dd>{value}</dd></div>)}</dl><div className="map">[MAP]</div>
+    <dl className="contact-details">{[["Call", "[PHONE]"], ["Email", "[EMAIL]@blueheron.com.au"], ["Office", "[OFFICE ADDRESS], NSW"], ["Hours", "Mon to Fri [9 am to 5 pm] · Sat by appointment"]].map(([label, value]) => <div key={label}><dt className="eyebrow">{label}</dt><dd>{value}</dd></div>)}</dl><div className="map">[MAP]</div>
   </div><div className="panel"><EnquiryForm kind="contact" /></div></div></Section>;
 }
 

@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transition: transform .28s ease;
 }
 .header[data-home] { position: fixed; }
-.header[data-over-video] { background: transparent; box-shadow: none; }
+.header[data-over-video] { background: rgb(15 29 38 / 64%); box-shadow: none; }
 .header[data-hidden]:not([data-menu-open]):not(:has(:focus-visible)) {
   transform: translateY(-100%);
   pointer-events: none;

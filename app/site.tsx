@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { register, tagline } from "./content";
+import { register } from "./content";
 
 export { Header } from "./header";
 
@@ -35,13 +35,21 @@ export function Footer() {
     ["Projects", ["Current", "/projects?status=current"], ["Upcoming", "/projects?status=upcoming"], ["Completed", "/projects?status=completed"], ["Book a walkthrough", register]],
     ["Company", ["Sell your site", "/sell-your-site"], ["Careers", "/careers"], ["Contact us", "/contact"], ["Sitemap", "/sitemap"]],
   ] as const;
-  return <footer><div className="wrap">
-    <h2>{tagline}</h2>
+  return <footer className="site-footer"><div className="footer-panel">
+    <div className="footer-top">
+      <Link href="/" className="footer-brand" aria-label="Blue Heron Developments home">
+        <Image src="/blue-heron-logo-footer.svg" width={590} height={128} alt="Blue Heron Developments" unoptimized />
+      </Link>
+      <a className="footer-back-to-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+    <div className="footer-wordmark" aria-hidden="true">
+      <span>Blue Heron</span>
+      <span>Developments</span>
+    </div>
     <div className="grid cols-4 footer-grid">
       {columns.map(([label, ...links]) => <div key={label}><h3 className="eyebrow">{label}</h3>{links.map(([text, href]) => <Link href={href} key={text}>{text}</Link>)}</div>)}
       <div><h3 className="eyebrow">Contact</h3><span>[OFFICE ADDRESS], NSW</span><span>[PHONE]</span><span>[EMAIL]@blueheron.com.au</span></div>
     </div>
-    <p className="acknowledgement">Blue Heron acknowledges the Traditional Custodians of the lands on which we live, work and build, and pays respect to Elders past and present.</p>
-    <div className="footer-base"><span>© 2026 Blue Heron Developments Pty Ltd · ABN [ABN]</span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-of-use">Terms of use</Link></div></div>
+    <div className="footer-base"><span>© 2026 Blue Heron Developments Pty Ltd · ABN [ABN]</span><span>websites by <strong>Go Hype Media</strong></span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-of-use">Terms of use</Link></div></div>
   </div></footer>;
 }

@@ -36,3 +36,7 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Website imagery
+
+Use https://www.blueheron.com.au/ as the visual reference for future website imagery. Prioritize architectural photography of contemporary homes and interiors with clean lines, natural materials such as concrete and timber, and restrained neutral colors. Use wide exterior or interior compositions for banners and tighter facade or material details for cards. Include the surrounding landscape or indoor-outdoor connection where it helps show the design. Natural daylight and dusk exteriors with warm interior lighting both fit the reference. For commercial pages, use architecture-led imagery with the same understated treatment.

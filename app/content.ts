@@ -31,10 +31,10 @@ export const articles = [
 ];
 
 export const homeServices = [
-  ["Residential", "Terraces, townhouses and new homes, planned around the way families actually live.", "service-residential", "Illustrative pair of brick Sydney townhouses"],
-  ["Commercial", "Workplaces and mixed-use buildings that add value to their street and suburb.", "service-commercial", "Illustrative neighbourhood mixed-use building"],
-  ["Land & partnerships", "Flexible site acquisitions, including options that settle after approval.", "service-land", "Illustrative aerial view of a development site in a leafy suburb"],
-  ["Interiors", "Curated schemes and selections so every home feels finished on day one.", "service-interiors", "Stone bathroom vanity and warm oak cabinetry"],
+  ["Residential", "home-service-high-rise-residential", "Illustrative residential skyscraper with warm limestone and planted balconies"],
+  ["Commercial", "home-service-high-rise-commercial", "Illustrative glass and bronze commercial skyscraper viewed from the street"],
+  ["Land & partnerships", "home-service-high-rise-land", "Illustrative skyscraper precinct with landscaped public space"],
+  ["Interiors", "home-service-high-rise-interiors", "Illustrative penthouse living room with views of neighbouring skyscrapers"],
 ];
 
 export const development = [

@@ -1,53 +1,74 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 const motionQuery = "(prefers-reduced-motion: no-preference)";
-const playbackRate = 0.92;
 const poster = "/video/blue-heron-hero-poster.webp";
+const frameDuration = 1 / 24;
 
 export function HeroVideo() {
+  const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
+  useGSAP(() => {
+    const section = hero.current;
     const player = video.current;
-    if (!player) return;
+    if (!section || !player) return;
 
-    const motion = window.matchMedia(motionQuery);
-    let visible = false;
-    const updatePlayback = () => {
-      if (!visible || !motion.matches || document.hidden || document.readyState !== "complete") {
-        player.pause();
-        return;
-      }
+    gsap.registerPlugin(ScrollTrigger);
+    const motion = gsap.matchMedia();
 
-      if (!player.hasAttribute("src")) {
-        player.src = window.matchMedia("(max-width: 700px)").matches
-          ? "/video/blue-heron-hero-mobile.mp4"
-          : "/video/blue-heron-hero.mp4";
-      }
-      if (player.paused) void player.play().catch(() => {});
-    };
+    motion.add(motionQuery, () => {
+      const position = { progress: 0 };
+      const seek = () => {
+        if (!Number.isFinite(player.duration) || player.seeking) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      updatePlayback();
+        const lastFrame = Math.round(player.duration / frameDuration) - 1;
+        const frame = Math.round(position.progress * lastFrame);
+        const time = frame * frameDuration;
+        if (Math.abs(player.currentTime - time) >= frameDuration / 2) {
+          player.currentTime = time;
+        }
+      };
+
+      player.addEventListener("loadedmetadata", seek);
+      player.addEventListener("seeked", seek);
+      player.preload = "auto";
+      player.src = window.matchMedia("(max-width: 700px)").matches
+        ? "/video/blue-heron-hero-mobile.mp4"
+        : "/video/blue-heron-hero.mp4";
+
+      gsap.to(position, {
+        progress: 1,
+        ease: "none",
+        onUpdate: seek,
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => "+=" + section.offsetHeight * 1.5,
+          pin: true,
+          scrub: 0.3,
+          anticipatePin: 1,
+          refreshPriority: 1,
+        },
+      });
+
+      return () => {
+        player.removeEventListener("loadedmetadata", seek);
+        player.removeEventListener("seeked", seek);
+        player.removeAttribute("src");
+        player.preload = "none";
+        player.load();
+      };
     });
-    observer.observe(player);
-    window.addEventListener("load", updatePlayback);
-    document.addEventListener("visibilitychange", updatePlayback);
-    motion.addEventListener("change", updatePlayback);
 
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("load", updatePlayback);
-      document.removeEventListener("visibilitychange", updatePlayback);
-      motion.removeEventListener("change", updatePlayback);
-      player.pause();
-    };
-  }, []);
+    return () => motion.revert();
+  }, { scope: hero });
 
-  return <section className="hero-video" aria-label="Blue Heron development film">
+  return <section ref={hero} className="hero-video" aria-label="Blue Heron development film">
     <link rel="preload" as="image" href={poster} fetchPriority="high" />
     <video
       ref={video}
@@ -55,12 +76,7 @@ export function HeroVideo() {
       preload="none"
       muted
       playsInline
-      loop
       aria-hidden="true"
-      onLoadedMetadata={({ currentTarget }) => {
-        currentTarget.defaultPlaybackRate = playbackRate;
-        currentTarget.playbackRate = playbackRate;
-      }}
     />
   </section>;
 }

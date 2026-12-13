@@ -20,7 +20,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
     const element = header.current;
     if (!element) return;
 
-    const videoHero = home ? document.querySelector(".hero-video") : null;
+    const hero = home ? document.querySelector(".home-brand-hero") : null;
     let lastPosition = Math.max(0, window.scrollY);
     let frame = 0;
 
@@ -35,8 +35,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
         lastPosition = position;
       }
 
-      if (videoHero) {
-        element.toggleAttribute("data-over-video", videoHero.getBoundingClientRect().bottom >= element.offsetHeight);
+      if (hero) {
+        element.toggleAttribute("data-past-hero", hero.getBoundingClientRect().bottom < element.offsetHeight);
       }
     }
 
@@ -54,8 +54,8 @@ function SiteHeader({ pathname }: { pathname: string }) {
     };
   }, [home]);
 
-  return <header ref={header} className="header" data-home={home || undefined} data-over-video={home || undefined} data-menu-open={open || undefined}><div className="wrap header-inner">
-    <Link href="/" className="brand" aria-label="Blue Heron Developments home" onClick={() => setOpen(false)}><Image src="/blue-heron-logo.svg" width={590} height={128} alt="Blue Heron Developments" unoptimized preload /></Link>
+  return <header ref={header} className="header" data-home={home || undefined} data-menu-open={open || undefined}><div className="wrap header-inner">
+    <Link href="/" className="brand" aria-label="Blue Heron Developments home" onClick={() => setOpen(false)}><Image src="/blue-heron-logo-stacked-black.svg" width={428} height={416} alt="Blue Heron Developments" unoptimized preload /></Link>
     <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><span /><span /><span /></button>
     <nav id="main-nav" aria-label="Main" className={open ? "nav open" : "nav"}>
       {navigation.map(([label, href]) => {

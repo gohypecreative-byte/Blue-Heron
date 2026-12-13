@@ -20,6 +20,20 @@ export function HeroReveal({ children }: { children: ReactNode }) {
     const motion = gsap.matchMedia();
     const lines = Array.from(copy.children);
 
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const measureTrack = () => {
+        element.style.setProperty("--story-sticky-top", `min(0px, calc(100dvh - ${element.offsetHeight}px))`);
+      };
+
+      const observer = new ResizeObserver(measureTrack);
+      observer.observe(element);
+      measureTrack();
+      return () => {
+        observer.disconnect();
+        element.style.removeProperty("--story-sticky-top");
+      };
+    });
+
     motion.add("(min-width: 961px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(photo, { xPercent: -50 }, {
         xPercent: 0,

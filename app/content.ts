@@ -31,10 +31,10 @@ export const articles = [
 ];
 
 export const homeServices = [
-  ["Residential", "home-service-high-rise-residential", "Illustrative residential skyscraper with warm limestone and planted balconies"],
-  ["Commercial", "home-service-high-rise-commercial", "Illustrative glass and bronze commercial skyscraper viewed from the street"],
-  ["Land & partnerships", "home-service-high-rise-land", "Illustrative skyscraper precinct with landscaped public space"],
-  ["Interiors", "home-service-high-rise-interiors", "Illustrative penthouse living room with views of neighbouring skyscrapers"],
+  ["Residential", "home-service-luxury-residential", "Illustration of curved waterfront apartments with stone terraces and bronze-framed glazing"],
+  ["Commercial", "home-service-luxury-commercial", "Illustration of a curved glass office entrance with bronze trim and a stone forecourt"],
+  ["Land & partnerships", "home-service-luxury-land", "Illustration of a landscaped pedestrian plaza between glass buildings at sunset"],
+  ["Interiors", "home-service-luxury-interiors", "Illustration of a penthouse living room with curved windows overlooking Sydney Harbour"],
 ];
 
 export const development = [

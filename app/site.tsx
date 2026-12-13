@@ -38,13 +38,9 @@ export function Footer() {
   return <footer className="site-footer"><div className="footer-panel">
     <div className="footer-top">
       <Link href="/" className="footer-brand" aria-label="Blue Heron Developments home">
-        <Image src="/blue-heron-logo-footer.svg" width={590} height={128} alt="Blue Heron Developments" unoptimized />
+        <Image src="/blue-heron-logo-stacked-black.svg" width={428} height={416} alt="Blue Heron Developments" unoptimized />
       </Link>
       <a className="footer-back-to-top" href="#top" aria-label="Back to top">↑</a>
-    </div>
-    <div className="footer-wordmark" aria-hidden="true">
-      <span>Blue Heron</span>
-      <span>Developments</span>
     </div>
     <div className="grid cols-4 footer-grid">
       {columns.map(([label, ...links]) => <div key={label}><h3 className="eyebrow">{label}</h3>{links.map(([text, href]) => <Link href={href} key={text}>{text}</Link>)}</div>)}

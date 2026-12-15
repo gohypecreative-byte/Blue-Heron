@@ -11,7 +11,7 @@ function WalkthroughCTA({ title = "Be first to see what’s next", copy = "Regis
 export function About() {
   return <>
     <Intro label="About us" title={tagline}><p className="lead">Blue Heron Developments is a NSW residential and commercial developer. We create homes and places in communities we know well, from Sydney’s Hills District to the Central Tablelands.</p></Intro>
-    <Section tone="muted"><div className="split"><Photo name="team" alt="Illustrative image of construction professionals reviewing plans on site" /><div><h2>Why a heron?</h2><p>A heron stands still, reads the water and moves only when the moment is right. That’s how we approach development. We take the time to find the right site and get the planning right, and when we build, we build with precision.</p><p>[YOUR STORY: when Blue Heron was founded, why, and what drives the team.]</p><p className="accent"><strong>Patient by nature. Precise by design.</strong></p></div></div></Section>
+    <Section tone="muted"><div className="split"><Photo name="team" alt="Illustrative image of construction professionals reviewing plans on site" /><div><h2>Why a heron?</h2><p>A heron stands still, reads the water and moves only when the moment is right. That’s how we approach development. We take the time to find the right site and get the planning right, and when we build, we build with precision.</p><p>[Your story: when Blue Heron was founded, why, and what drives the team.]</p><p className="accent"><strong>Patient by nature. Precise by design.</strong></p></div></div></Section>
     <Section><h2>What we stand for</h2><TextCards items={values} /></Section>
     <Section tone="muted"><h2>How we develop</h2><div className="grid cols-5">{development.map(([title, copy], index) => <article key={title}><div className="step-no">0{index + 1}</div><h3>{title}</h3><p>{copy}</p></article>)}</div></Section>
     <Section><h2>Leadership</h2><div className="grid cols-3">{[["Deep Sachdeva", "Director"], ["[Name]", "[Role]"], ["[Name]", "[Role]"]].map(([name, role], index) => <article key={index}><Photo className="portrait" /><h3>{name}</h3><p>{role}</p></article>)}</div></Section>
@@ -89,14 +89,14 @@ export function Careers() {
 
 export function Contact() {
   return <Section tone="muted" className="hero"><div className="split top form-split"><div><div className="eyebrow">Contact us</div><h1>Let’s start a conversation</h1><p className="lead">Buying, selling land, partnering or joining the team, we’ll put you straight through to the right person.</p>
-    <dl className="contact-details">{[["Call", "[PHONE]"], ["Email", "[EMAIL]@blueheron.com.au"], ["Office", "[OFFICE ADDRESS], NSW"], ["Hours", "Mon to Fri [9 am to 5 pm] · Sat by appointment"]].map(([label, value]) => <div key={label}><dt className="eyebrow">{label}</dt><dd>{value}</dd></div>)}</dl><div className="map">[MAP]</div>
+    <dl className="contact-details">{[["Call", "[Phone]"], ["Email", "[Email]@blueheron.com.au"], ["Office", "[Office address], NSW"], ["Hours", "Mon to Fri [9 am to 5 pm] · Sat by appointment"]].map(([label, value]) => <div key={label}><dt className="eyebrow">{label}</dt><dd>{value}</dd></div>)}</dl><div className="map">[Map]</div>
   </div><div className="panel"><EnquiryForm kind="contact" /></div></div></Section>;
 }
 
 export function Journal() {
   const featured = articles[0];
   return <>
-    <Section className="intro journal"><div className="eyebrow">The journal</div><h1>Insights on building, buying and belonging</h1><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name="banner-journal" alt="Illustrative Sydney street lined with brick terraces" eager quality={90} /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[DATE] · 6 min read</p></div></div></Section>
+    <Section className="intro journal"><div className="eyebrow">The journal</div><h1>Insights on building, buying and belonging</h1><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name="banner-journal" alt="Illustrative Sydney street lined with brick terraces" eager quality={90} /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[Date] · 6 min read</p></div></div></Section>
     <Section tone="muted"><ArticleCards /></Section>
     <Section tone="blue" className="cta"><div><h2>Get the journal in your inbox</h2><p>New articles and early project news, once a month.</p></div><EnquiryForm kind="journal" /></Section>
   </>;

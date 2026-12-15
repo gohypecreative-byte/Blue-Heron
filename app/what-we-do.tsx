@@ -8,10 +8,10 @@ import { serviceAnchor, services, servicesIntroduction } from "./content";
 import { Button, Photo } from "./site";
 
 const panels = [
-  { service: services[0], image: "what-we-do-residential", alt: "Illustrative Sydney terrace homes with pale brick, timber screens and native planting" },
-  { service: services[1], image: "banner-commercial", alt: "Illustrative mixed-use building on a Sydney street corner" },
-  { service: services[2], image: "banner-land", alt: "Illustrative aerial view of an open site near Bathurst", href: "/sell-your-site" },
-  { service: services[5], image: "banner-interiors", alt: "Contemporary living room and kitchen overlooking an Australian garden", href: "/interiors" },
+  { service: services[0], image: "what-we-do-glass-residential", alt: "Illustration of an apartment building with sky-blue glass balconies and pale stone framing" },
+  { service: services[1], image: "what-we-do-office-at-dusk", alt: "Low-angle illustration of a blue-glass office building with illuminated interiors at dusk" },
+  { service: services[2], image: "what-we-do-plaza-overhead", alt: "Overhead illustration of a stone plaza framed by blue-glass buildings and diagonal shadows", href: "/sell-your-site" },
+  { service: services[5], image: "what-we-do-timber-atrium", alt: "Illustration of a sunlit atrium with a timber ceiling, stone staircase and curved glass wall", href: "/interiors" },
 ];
 
 export function WhatWeDo() {
@@ -94,7 +94,7 @@ export function WhatWeDo() {
       <div className="wrap what-we-do-view">
         <div className="what-we-do-track">
           {panels.map(({ service: [title, description], image, alt, href }) => <article className="what-we-do-panel" key={title}>
-            <Photo name={image} alt={alt} sizes="(prefers-reduced-motion: reduce) and (min-width: 701px) 44vw, 100vw" />
+            <Photo name={image} alt={alt} loading="eager" sizes="(prefers-reduced-motion: reduce) and (min-width: 701px) 44vw, 100vw" />
             <div className="what-we-do-caption">
               <h3>{title}</h3>
               <p>{description}</p>

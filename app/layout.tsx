@@ -1,15 +1,23 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Footer, Header } from "./site";
 import { SmoothScroll } from "./smooth-scroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = { title: { default: "Blue Heron Developments", template: "%s | Blue Heron Developments" }, description: "Blue Heron Developments creates homes and commercial places across Sydney and regional NSW.", icons: { icon: "/blue-heron-icon.png" } };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const adobeFontsProject = process.env.ADOBE_FONTS_PROJECT_ID;
 
-  return <html lang="en-AU">
+  return <html lang="en-AU" className={inter.variable}>
     <body>
       {adobeFontsProject && /^[a-z0-9]+$/i.test(adobeFontsProject) && (
         <link rel="stylesheet" href={`https://use.typekit.net/${adobeFontsProject}.css`} precedence="default" />

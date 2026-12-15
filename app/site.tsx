@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ImageProps } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { register } from "./content";
@@ -9,8 +10,8 @@ export function Section({ children, tone = "", className = "", id }: { children:
   return <section id={id} className={["section", tone, className].join(" ")}><div className="wrap">{children}</div></section>;
 }
 
-export function Photo({ name, alt = "", className = "", eager = false, sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 50vw, 640px", quality }: { name?: string; alt?: string; className?: string; eager?: boolean; sizes?: string; quality?: number }) {
-  return <div className={"photo " + className}>{name && <Image src={"/images/" + name + ".webp"} alt={alt} fill sizes={sizes} quality={quality} preload={eager} />}</div>;
+export function Photo({ name, alt = "", className = "", eager = false, loading, sizes = "(max-width: 700px) 90vw, (max-width: 1200px) 50vw, 640px", quality }: { name?: string; alt?: string; className?: string; eager?: boolean; loading?: ImageProps["loading"]; sizes?: string; quality?: number }) {
+  return <div className={"photo " + className}>{name && <Image src={"/images/" + name + ".webp"} alt={alt} fill sizes={sizes} quality={quality} preload={eager} loading={eager ? undefined : loading} />}</div>;
 }
 
 export function Button({ href, children, style = "", ariaLabel }: { href: string; children: ReactNode; style?: string; ariaLabel?: string }) {
@@ -44,8 +45,8 @@ export function Footer() {
     </div>
     <div className="grid cols-4 footer-grid">
       {columns.map(([label, ...links]) => <div key={label}><h3 className="eyebrow">{label}</h3>{links.map(([text, href]) => <Link href={href} key={text}>{text}</Link>)}</div>)}
-      <div><h3 className="eyebrow">Contact</h3><span>[OFFICE ADDRESS], NSW</span><span>[PHONE]</span><span>[EMAIL]@blueheron.com.au</span></div>
+      <div><h3 className="eyebrow">Contact</h3><span>[Office address], NSW</span><span>[Phone]</span><span>[Email]@blueheron.com.au</span></div>
     </div>
-    <div className="footer-base"><span>© 2026 Blue Heron Developments Pty Ltd · ABN [ABN]</span><span>websites by <strong>Go Hype Media</strong></span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-of-use">Terms of use</Link></div></div>
+    <div className="footer-base"><span>© 2026 Blue Heron Developments Pty Ltd · ABN [ABN]</span><span>Websites by <strong>Go Hype Media</strong></span><div><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-of-use">Terms of use</Link></div></div>
   </div></footer>;
 }

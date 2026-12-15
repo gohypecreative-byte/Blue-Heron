@@ -13,7 +13,7 @@ export const projects = [
   { slug: "cadmore", name: "Cadmore", status: "In approvals", location: "Castle Hill · Multi-storey terraces", description: "Three multi-storey terrace homes under the NSW low and mid-rise housing provisions.", image: "cadmore", actions: ["Register interest"] },
   { slug: "windradyne", name: "Windradyne", status: "Current", location: "Bathurst · New homes", description: "A collection of six new homes, from single-storey French provincial to Nordic-inspired façades.", image: "windradyne", actions: ["Register interest", "Book a walkthrough"] },
   { slug: "fishbourne", name: "Fishbourne", status: "Upcoming", location: "Castle Hill Showground precinct · Terrace homes", description: "Terrace homes planned close to Castle Hill Showground Metro.", image: "fishbourne", actions: ["Register early interest"] },
-  { slug: "dawmere", name: "Dawmere", status: "Upcoming", location: "Castle Hill · [PROJECT TYPE]", description: "[One-line description to be confirmed]", actions: ["Register early interest"] },
+  { slug: "dawmere", name: "Dawmere", status: "Upcoming", location: "Castle Hill · [Project type]", description: "[One-line description to be confirmed]", actions: ["Register early interest"] },
   ...[1, 2, 3].map((number) => ({
     slug: "completed-project-" + number, name: "[Completed project " + number + "]", status: "Completed",
     location: "[Suburb] · [Type]", description: "[Short description, year completed, number of homes]", actions: ["View project"], image: undefined,

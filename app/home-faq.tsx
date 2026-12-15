@@ -92,7 +92,7 @@ export function HomeFaq() {
   }, { scope: list });
 
   return <Section id="faq" className="home-faq">
-    <h2>Frequently Asked Questions</h2>
+    <h2>Frequently asked questions</h2>
     <div ref={list} className="home-faq-list">
       {faqs.map(({ question, answer, href, label }) => (
         <details key={question} name="home-faq" onToggle={() => ScrollTrigger.refresh(true)}>

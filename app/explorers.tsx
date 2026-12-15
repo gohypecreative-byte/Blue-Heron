@@ -71,7 +71,7 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
   }, [active, cardCount]);
   return <>
     <div className="section-head">
-      {home && <h2>Our Projects</h2>}
+      {home && <h2>Our projects</h2>}
       <Filters labels={labels} active={labels.find((label) => label.split(" (")[0] === active) ?? active} onChange={(label) => {
         setFirstCard(0);
         setSelection(label.split(" (")[0]);

@@ -70,6 +70,10 @@ export function ServiceCards() {
         </article>;
       })}
     </div>
+    <p className="service-cards-description">
+      We develop homes and commercial spaces.<br />
+      We also design interiors and partner with landowners.
+    </p>
     <span className="service-cards-status" role="status">{homeServices[active][0]} is centered</span>
   </section>;
 }

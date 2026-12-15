@@ -49,8 +49,8 @@ export default function Home() {
     </section>
     <div className="home-story-overlap">
       <HeroReveal><section className="home-story">
-        <Photo name="anavrin-hero" alt="Illustrative render of three cream brick terrace homes in Castle Hill" />
-        <div className="home-story-copy"><h1>Patient by nature<br /><span>Precise by design</span></h1>
+        <Photo name="home-service-luxury-commercial" alt="Illustration of a contemporary commercial building with a curved glass façade reflecting the blue sky" sizes="(max-width: 820px) 100vw, 52vw" />
+        <div className="home-story-copy"><h1>Patient by nature. Precise by design</h1>
           <p className="lead">Blue Heron Developments creates homes and commercial places across Sydney and regional NSW. We choose sites carefully, design them thoughtfully and build them to last.</p>
           <div className="actions"><Button href="/projects">View our projects</Button><Button href={register} style="outline">Book an exclusive walkthrough</Button></div>
         </div>
@@ -66,8 +66,8 @@ export default function Home() {
           <h2>Request a property tour</h2>
           <p>Explore a Blue Heron home with our team. Choose how you’d like to visit when you send your request.</p>
           <dl className="home-tour-options">
-            <div><dt>Online Tour</dt><dd>Join a live video call to review floor plans and finishes and ask questions.</dd></div>
-            <div><dt>In-Person Visit</dt><dd>Meet our team for a private tour of the site or display home.</dd></div>
+            <div><dt>Online tour</dt><dd>Join a live video call to review floor plans and finishes and ask questions.</dd></div>
+            <div><dt>In-person visit</dt><dd>Meet our team for a private tour of the site or display home.</dd></div>
           </dl>
           <Button href={register} style="light">Request a tour</Button>
         </div>

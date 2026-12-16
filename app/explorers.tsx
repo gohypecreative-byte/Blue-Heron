@@ -16,6 +16,12 @@ const homeProjectFilters = projectFilters.slice(1);
 const homeProjectImageSizes = "(max-width: 600px) 89vw, (max-width: 900px) 44vw, (max-width: 1200px) 29vw, (max-width: 1620px) 22vw, 350px";
 const portfolioImageSizes = "(max-width: 440px) 89vw, (max-width: 700px) 44vw, (max-width: 1620px) 29vw, 465px";
 const homeArticleImageSizes = "(max-width: 440px) 89vw, (max-width: 700px) 44vw, (max-width: 1620px) 22vw, 350px";
+const homeProjectImages: Partial<Record<string, string>> = {
+  anavrin: "home-project-anavrin",
+  cadmore: "home-project-cadmore",
+  windradyne: "home-project-windradyne",
+  fishbourne: "home-project-fishbourne",
+};
 const projectPreviewImages: Record<string, string[]> = {
   Current: ["banner-residential"],
   Upcoming: ["journal-card-terraces", "service-residential", "banner-article-bathurst"],
@@ -49,7 +55,7 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
       {shown.map((index) => {
         const project = available[index];
         if (!project) return <article key="project-enquiry" className="project-card">
-          <div className="project-media"><Photo name="banner-residential" sizes={homeProjectImageSizes} /></div>
+          <div className="project-media"><Photo name="home-project-enquiries" alt="Illustrative modern concrete and timber home at dusk" sizes={homeProjectImageSizes} /></div>
           <div className="card-copy">
             <h3>Current project enquiries</h3>
             <p className="meta">Sydney and regional NSW</p>
@@ -58,7 +64,7 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
           </div>
         </article>;
         const previews = projectPreviewImages[project.status] ?? projectPreviewImages.Current;
-        const image = project?.image ?? previews[index % previews.length];
+        const image = (home ? homeProjectImages[project.slug] : undefined) ?? project.image ?? previews[index % previews.length];
         const alt = project.image ? "Illustrative exterior for " + project.name : "Representative architectural image";
         return <article key={project.slug} className="project-card">
         <div className="project-media"><Photo name={image} alt={alt} sizes={home ? homeProjectImageSizes : portfolioImageSizes} />{!home && <span className="project-status">{project.status}</span>}</div>

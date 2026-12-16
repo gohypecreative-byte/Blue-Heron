@@ -3,8 +3,8 @@ export const navigation = [
   ["Projects", "/projects"], ["Careers", "/careers"], ["Blog", "/blog"], ["Contact", "/contact"],
 ];
 
-export const tagline = "Australia isn’t just where we live, it’s who we are!";
-export const promiseLines = ["We don’t just build where you live", "We build how you live"] as const;
+export const tagline = "AUSTRALIA ISN’T JUST WHERE WE LIVE, IT’S WHO WE ARE!";
+export const promiseLines = ["WE DON’T JUST BUILD WHERE YOU LIVE", "WE BUILD HOW YOU LIVE"] as const;
 export const promise = promiseLines.join(". ");
 export const register = "/register-interest";
 
@@ -31,10 +31,10 @@ export const articles = [
 ];
 
 export const homeServices = [
-  ["Residential", "home-service-luxury-residential", "Illustration of curved waterfront apartments with stone terraces and bronze-framed glazing"],
-  ["Commercial", "home-service-luxury-commercial", "Illustration of a curved glass office entrance with bronze trim and a stone forecourt"],
-  ["Land & partnerships", "home-service-luxury-land", "Illustration of a landscaped pedestrian plaza between glass buildings at sunset"],
-  ["Interiors", "home-service-luxury-interiors", "Illustration of a penthouse living room with curved windows overlooking Sydney Harbour"],
+  ["Residential", "home-service-luxury-residential", "Illustration of curved waterfront apartments with stone terraces and bronze-framed glazing", "Terraces, townhouses and new homes, planned around the way families actually live."],
+  ["Commercial", "home-service-luxury-commercial", "Illustration of a curved glass office entrance with bronze trim and a stone forecourt", "Workplaces and mixed-use buildings that add value to their street and suburb."],
+  ["Land & partnerships", "home-service-luxury-land", "Illustration of a landscaped pedestrian plaza between glass buildings at sunset", "Flexible site acquisitions, including options that settle after approval."],
+  ["Interiors", "home-service-luxury-interiors", "Illustration of a penthouse living room with curved windows overlooking Sydney Harbour", "Curated schemes and selections so every home feels finished on day one."],
 ];
 
 export const development = [

@@ -33,42 +33,6 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
   const shown = Array.from({ length: cardCount }, (_, offset) => (firstCard + offset) % cardCount);
   const labels = home ? homeProjectFilters : projectFilters.map((item, index) => item + " (" + [8, 3, 2, 3][index] + ")");
   const track = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const carousel = track.current;
-    if (!carousel || cardCount < 2) return;
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const canHover = window.matchMedia("(hover: hover)");
-    const timer = window.setInterval(() => {
-      if (motion.matches || document.hidden || carousel.matches(":focus-within") || (canHover.matches && carousel.matches(":hover"))) return;
-
-      const end = carousel.scrollWidth - carousel.clientWidth;
-      if (end <= 1) {
-        const cards = Array.from(carousel.children);
-        const positions = cards.map((card) => card.getBoundingClientRect().left);
-        flushSync(() => setFirstCard((index) => (index + 1) % cardCount));
-        cards.forEach((card, index) => {
-          const distance = positions[index] - card.getBoundingClientRect().left;
-          card.animate(index === 0
-            ? [{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }]
-            : [{ transform: `translateX(${distance}px)` }, { transform: "none" }],
-          { duration: 450, easing: "ease-out" });
-        });
-        return;
-      }
-
-      const first = carousel.children[0] as HTMLElement | undefined;
-      const second = carousel.children[1] as HTMLElement | undefined;
-      if (!first || !second) return;
-
-      const step = second.offsetLeft - first.offsetLeft;
-      const left = carousel.scrollLeft >= end - 1 ? 0 : Math.min(end, carousel.scrollLeft + step);
-      carousel.scrollTo({ left, behavior: "smooth" });
-    }, 4500);
-
-    return () => window.clearInterval(timer);
-  }, [active, cardCount]);
   return <>
     <div className="section-head">
       {home && <h2>Our projects</h2>}

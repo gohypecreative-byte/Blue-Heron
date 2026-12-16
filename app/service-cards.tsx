@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
@@ -49,12 +49,15 @@ export function ServiceCards() {
       {promiseLines.map((line) => <span key={line}><span>{line}{" "}</span></span>)}
     </h2>
     <div id="home-services-gallery" className="service-cards-track" role="region" aria-label="Service gallery">
-      {homeServices.map(([title, image, alt], index) => {
+      {homeServices.map(([title, image, alt, description], index) => {
         const slot = slotNames[(index - active + homeServices.length) % homeServices.length];
         return <article className="service-card" key={title} data-slot={slot} aria-hidden={slot === "hidden" || undefined}>
           <div className="service-card-face">
             <Photo name={image} alt={alt} sizes="(max-width: 600px) 57vw, 42vw" />
-            <h3 className="service-card-copy">{title}</h3>
+            <div className="service-card-copy">
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
             {slot !== "hidden" && (
               <button
                 className="service-card-select"

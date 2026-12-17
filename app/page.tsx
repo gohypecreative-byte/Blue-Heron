@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { register } from "./content";
 import { ArticleCards, ProjectExplorer } from "./explorers";
 import { HeroReveal } from "./hero-reveal";
-import { HelixBackground } from "./helix/helix-layer";
+import { HomeBrandBackground } from "./home-brand-background";
 import { HelixReveal } from "./helix-reveal";
 import { HomeIntro } from "./home-intro";
 import { HeadingReveal } from "./heading-reveal";
@@ -19,8 +19,8 @@ export default function Home() {
   return <main>
     <HomeIntro />
     <HeadingReveal />
-    <HelixBackground />
     <section className="home-brand-hero" aria-label="Blue Heron Developments">
+      <HomeBrandBackground />
       <svg className="home-brand-symbol" width="0" height="0" aria-hidden="true">
         <symbol id="home-brand-ribbon" viewBox="0 0 232 512">
           <path fill="#28566d" d="M0 0 211 122 172 170 0 72Z" />
@@ -55,7 +55,7 @@ export default function Home() {
     </section>
     <div className="home-story-overlap">
       <HeroReveal><section className="home-story">
-        <Photo name="home-service-luxury-commercial" alt="Illustration of a contemporary commercial building with a curved glass façade reflecting the blue sky" sizes="(max-width: 820px) 100vw, 52vw" />
+        <Photo name="home-service-luxury-commercial" alt="Illustration of a contemporary commercial building with a curved glass façade reflecting the blue sky" sizes="(max-width: 820px) and (orientation: portrait) 100vw, 52vw" />
         <div className="home-story-copy"><h1>Patient by nature. Precise by design</h1>
           <p className="lead">Blue Heron Developments creates homes and commercial places across Sydney and regional NSW. We choose sites carefully, design them thoughtfully and build them to last.</p>
           <div className="actions"><Button href="/projects">View our projects</Button><Button href={register} style="outline">Book an exclusive walkthrough</Button></div>

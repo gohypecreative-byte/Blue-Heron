@@ -22,26 +22,21 @@ export function HeroReveal({ children }: { children: ReactNode }) {
 
     motion.add("(prefers-reduced-motion: no-preference)", () => {
       const measureTrack = () => {
-        element.style.setProperty("--story-sticky-top", `min(0px, calc(100dvh - ${element.offsetHeight}px))`);
+        element.style.setProperty("--story-sticky-top", `min(0px, calc(100svh - ${element.offsetHeight}px))`);
       };
 
       const observer = new ResizeObserver(measureTrack);
       observer.observe(element);
       measureTrack();
-      return () => {
-        observer.disconnect();
-        element.style.removeProperty("--story-sticky-top");
-      };
-    });
 
-    motion.add("(min-width: 961px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
+      const pinStart = () => section.offsetHeight > document.documentElement.clientHeight ? "bottom bottom" : "top top";
       gsap.fromTo(photo, { xPercent: -50 }, {
         xPercent: 0,
         ease: "sine.inOut",
         scrollTrigger: {
           trigger: section,
           start: "top bottom",
-          end: "top top",
+          end: pinStart,
           scrub: 0.6,
         },
       });
@@ -52,7 +47,7 @@ export function HeroReveal({ children }: { children: ReactNode }) {
       const reveal = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top top",
+          start: pinStart,
           end: () => "+=" + window.innerHeight * 1.5,
           pin: true,
           scrub: 0.6,
@@ -65,23 +60,10 @@ export function HeroReveal({ children }: { children: ReactNode }) {
         .to(photo, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "sine.inOut" }, 0)
         .to(lines, { opacity: 1, y: 0, duration: 0.24, stagger: 0.055, ease: "power2.out" }, 0.09)
         .to({}, { duration: 0.24 }, 0.44);
-    });
-
-    motion.add("(max-width: 960px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.from(photo, {
-        xPercent: -100,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: section, start: "top 95%", once: true },
-      });
-      gsap.from(lines, {
-        x: 24,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.06,
-        ease: "power2.out",
-        scrollTrigger: { trigger: copy, start: "top 92%", once: true },
-      });
+      return () => {
+        observer.disconnect();
+        element.style.removeProperty("--story-sticky-top");
+      };
     });
 
     return () => motion.revert();

@@ -57,7 +57,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
   return <header ref={header} className="header" data-home={home || undefined} data-menu-open={open || undefined}><div className="wrap header-inner">
     <Link href="/" className="brand" aria-label="Blue Heron Developments home" onClick={() => setOpen(false)}><Image src="/blue-heron-logo-stacked-black.svg" width={428} height={416} alt="Blue Heron Developments" unoptimized preload /></Link>
     <button className="menu-toggle" aria-expanded={open} aria-controls="main-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><span /><span /><span /></button>
-    <nav id="main-nav" aria-label="Main" className={open ? "nav open" : "nav"}>
+    <nav id="main-nav" aria-label="Main" className={open ? "nav open" : "nav"} data-lenis-prevent>
       {navigation.map(([label, href]) => {
         const active = href === "/" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
         return <Link href={href} key={href} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>;

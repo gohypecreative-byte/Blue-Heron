@@ -40,8 +40,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
  * Interiors, as a pinned "archive":
  *   1. three image strips wipe down into view as the section scrolls in;
  *   2. once it pins, the strips slide right on their own (a timed animation,
- *      not scrubbed) until only the first image remains as the right-hand
- *      column, uncovering the panel and its heading;
+ *      not scrubbed) to uncover the first image and the panel;
  *   3. from there, each scroll step wipes the next image in and swaps the copy.
  * Image and copy swaps are CSS transitions keyed off the active index, so
  * they finish cleanly even when the scroll stops between steps.
@@ -53,14 +52,20 @@ export function HomeInteriors() {
 
   useGSAP(() => {
     const element = section.current;
-    if (!element) return;
+    const stage = element?.querySelector<HTMLElement>(".interiors-stage");
+    if (!element || !stage) return;
     gsap.registerPlugin(ScrollTrigger);
     const motion = gsap.matchMedia();
     const steps = interiors.length;
     const stepAt = (progress: number) => Math.min(steps - 1, Math.max(0, Math.floor(progress * steps)));
 
-    // Desktop: strips intro + pinned archive.
-    motion.add("(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
+    motion.add({
+      animate: "(prefers-reduced-motion: no-preference)",
+      stacked: "(max-width: 900px) and (orientation: portrait)",
+    }, ({ conditions }) => {
+      if (!conditions?.animate) return;
+      const pinStart = () => stage.offsetHeight > document.documentElement.clientHeight ? "bottom bottom" : "top top";
+      const slide = conditions.stacked ? { yPercent: -100 } : { xPercent: 200 / 3 };
       element.dataset.motion = "strips";
       const strips = gsap.utils.toArray<HTMLElement>(".interiors-strip");
       const intro = gsap.utils.toArray<HTMLElement>(".interiors-heading > *, .interiors-detail, .interiors-index, .interiors-panel > .button");
@@ -68,23 +73,23 @@ export function HomeInteriors() {
       // 1. Strips wipe down with the scroll as the section arrives.
       gsap.fromTo(strips, { clipPath: "inset(0% 0% 100% 0%)" }, {
         clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", stagger: 0.18,
-        scrollTrigger: { trigger: element, start: "top 75%", end: "top top", scrub: 0.6 },
+        scrollTrigger: { trigger: stage, start: "top 75%", end: pinStart, scrub: 0.6 },
       });
       gsap.set(intro, { opacity: 0, y: 60 });
 
       // 2. Auto slide-aside, played (not scrubbed) when the section pins; reversed if you scroll back above it.
       const slideAside = gsap.timeline({ paused: true })
         .set(".interiors-strips", { autoAlpha: 1 })
-        .to(".interiors-strips", { xPercent: 200 / 3, duration: 1.2, ease: "power3.inOut" }, 0)
+        .to(".interiors-strips", { ...slide, duration: 1.2, ease: "power3.inOut" }, 0)
         .to(intro, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.6)
         .set(".interiors-strips", { autoAlpha: 0 }, 1.2);
 
       // 3. Pinned: the scroll only drives the item steps.
       const pin = ScrollTrigger.create({
-        trigger: element,
-        start: "top top",
+        trigger: stage,
+        start: pinStart,
         end: () => "+=" + window.innerHeight * 3.2,
-        pin: ".interiors-stage",
+        pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onEnter: () => slideAside.play(),
@@ -95,25 +100,6 @@ export function HomeInteriors() {
       if (pin.progress > 0) slideAside.progress(1);
       trigger.current = pin;
 
-      return () => {
-        delete element.dataset.motion;
-        trigger.current = null;
-      };
-    });
-
-    // Phones / short screens: pinned image swaps, no strips.
-    motion.add("(max-width: 900px) and (prefers-reduced-motion: no-preference), (max-height: 619px) and (prefers-reduced-motion: no-preference)", () => {
-      element.dataset.motion = "pin";
-      const pin = ScrollTrigger.create({
-        trigger: element,
-        start: "top top",
-        end: () => "+=" + window.innerHeight * 2.6,
-        pin: ".interiors-stage",
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => setActive(stepAt(self.progress)),
-      });
-      trigger.current = pin;
       return () => {
         delete element.dataset.motion;
         trigger.current = null;
@@ -173,7 +159,7 @@ export function HomeInteriors() {
       <div className="interiors-media">
         {interiors.map(({ title, image, alt }, index) => (
           <div className="interiors-layer" key={title} data-shown={index <= active || undefined} aria-hidden={index !== active || undefined}>
-            <Photo name={image} alt={alt} sizes="(max-width: 900px) 100vw, 34vw" />
+            <Photo name={image} alt={alt} sizes="(max-width: 900px) and (orientation: portrait) 100vw, 34vw" />
           </div>
         ))}
       </div>

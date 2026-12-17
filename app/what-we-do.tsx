@@ -23,7 +23,8 @@ export function WhatWeDo() {
     const stage = element.querySelector<HTMLElement>(".what-we-do-stage");
     const view = element.querySelector<HTMLElement>(".what-we-do-view");
     const track = element.querySelector<HTMLElement>(".what-we-do-track");
-    if (!stage || !view || !track) return;
+    const firstCaption = track?.querySelector<HTMLElement>(".what-we-do-caption");
+    if (!stage || !view || !track || !firstCaption) return;
 
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
@@ -67,7 +68,8 @@ export function WhatWeDo() {
         },
       })
         .to(view, { "--open-inset": "17%", duration: 0.4, ease: "sine.out" })
-        .to(track, { x: () => view.clientWidth - track.scrollWidth, duration: panels.length - 1, ease: "none" }, 0.25)
+        .fromTo(firstCaption, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28 }, 0.12)
+        .to(track, { x: () => view.clientWidth - track.scrollWidth, duration: panels.length - 1, ease: "none" }, 0.4)
         .to({}, { duration: 0.2 });
 
       return () => {

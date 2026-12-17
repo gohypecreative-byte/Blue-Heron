@@ -9,7 +9,7 @@ import { Photo } from "./site";
 
 const slotNames = ["center", "right", "hidden", "left"] as const;
 /** Auto-advance interval for the card carousel. */
-const AUTOPLAY_MS = 1000;
+const AUTOPLAY_MS = 1250;
 
 export function ServiceCards() {
   const section = useRef<HTMLElement>(null);

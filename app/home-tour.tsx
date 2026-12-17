@@ -26,11 +26,12 @@ export function HomeTour() {
     const motion = gsap.matchMedia();
     const lines = Array.from(copy.children);
 
-    motion.add("(min-width: 961px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)", () => {
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const pinStart = () => section.offsetHeight > document.documentElement.clientHeight ? "bottom bottom" : "top top";
       gsap.fromTo(photo, { xPercent: 50 }, {
         xPercent: 0,
         ease: "sine.inOut",
-        scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: 0.6 },
+        scrollTrigger: { trigger: section, start: "top bottom", end: pinStart, scrub: 0.6 },
       });
 
       gsap.set(photo, { clipPath: "inset(0 0 0 50%)" });
@@ -39,7 +40,7 @@ export function HomeTour() {
       gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top top",
+          start: pinStart,
           end: () => "+=" + window.innerHeight * 1.2,
           pin: true,
           scrub: 0.6,
@@ -50,23 +51,6 @@ export function HomeTour() {
         .to(photo, { clipPath: "inset(0 0 0 0%)", duration: 0.32, ease: "sine.inOut" }, 0)
         .to(lines, { opacity: 1, y: 0, duration: 0.24, stagger: 0.055, ease: "power2.out" }, 0.09)
         .to({}, { duration: 0.24 }, 0.44);
-    });
-
-    motion.add("(max-width: 960px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.from(photo, {
-        xPercent: 100,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: photo, start: "top 95%", once: true },
-      });
-      gsap.from(lines, {
-        x: -24,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.06,
-        ease: "power2.out",
-        scrollTrigger: { trigger: copy, start: "top 92%", once: true },
-      });
     });
 
     return () => motion.revert();
@@ -88,7 +72,7 @@ export function HomeTour() {
           name="living"
           alt="Illustrative living room with timber finishes and glass doors opening onto a garden"
           className="home-tour-photo"
-          sizes="(max-width: 820px) 100vw, 52vw"
+          sizes="(max-width: 820px) and (orientation: portrait) 100vw, 52vw"
         />
       </section>
     </div>

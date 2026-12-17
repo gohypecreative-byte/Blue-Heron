@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --site-display-font: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Blue Heron website palette from the supplied PDF */
@@ -26,7 +28,10 @@
 }
 
 * { box-sizing: border-box; }
+html { overflow-x: clip; }
 body { margin: 0; background: var(--white); color: var(--ink); font: 16px/1.55 var(--site-display-font); text-transform: uppercase; }
+/* ScrollTrigger's cached pin widths can outlast a viewport resize. */
+main .pin-spacer, main .pin-spacer > :first-child { max-width: 100% !important; }
 ::selection { background: var(--blue); color: var(--white); }
 h1, h2, h3, p, figure, dl { margin: 0; }
 h1, h2, h3, .home-interiors-tagline { font-weight: 400; line-height: 1.15; }
@@ -53,7 +58,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .intro h1 { max-width: 21ch; }
 .intro .lead { max-width: 66ch; }
 .hero h1 { max-width: 11ch; }
-.home-story { display: grid; grid-template-columns: 52fr 48fr; min-height: 100vh; background: var(--white); }
+.home-story { display: grid; grid-template-columns: 52fr 48fr; min-height: 100svh; background: var(--white); }
 .home-story-copy { align-self: center; min-width: 0; padding: clamp(44px, 6vw, 112px) 5vw; container-type: inline-size; }
 .home-story h1 { margin-top: 0; color: #000; font-size: min(clamp(.95rem, 1.35vw, 1.35rem), 4.5cqi); white-space: nowrap; }
 .lead { font-size: clamp(.8rem, 1.056vw, 1rem); max-width: 48ch; margin-bottom: 1.45rem; }
@@ -198,35 +203,43 @@ footer a:hover { text-decoration: underline; }
 .hero .photo { aspect-ratio: 1.28; }
 .home-story .photo { aspect-ratio: auto; }
 .home-brand-hero {
-  --brand-mark-width: min(38vw, 30vh);
+  --brand-mark-width: min(38vw, 30svh);
   position: relative;
-  min-height: 110vh;
+  min-height: 110svh;
   overflow: hidden;
   display: grid;
   place-items: center;
   isolation: isolate;
-  /* Transparent so the fixed helix (.helix-stage) shows through; fades to white at the bottom. */
-  background: linear-gradient(to bottom, transparent 77%, var(--white));
+  background:
+    linear-gradient(to bottom, transparent 77%, var(--white)),
+    radial-gradient(ellipse at 50% 48%, #e7f0f4, #fafcfd 55%, var(--white) 82%);
 }
 
-/* Fixed WebGL helix behind the whole page (helix-layer.tsx). Each section's
-   background decides how it shows through: see "Helix thread" at the end. */
-.helix-stage {
-  position: fixed;
+.home-brand-media {
+  position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, #f1f4f6, #e9eaec 60%, #e2e5e8);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
 }
-.helix-stage-layer { position: absolute; inset: 0; will-change: transform; }
-.helix-stage canvas { opacity: 0; transition: opacity 1.4s ease; }
-.helix-stage[data-ready] canvas { opacity: 1; }
+.home-brand-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-brand-vimeo { position: absolute; inset: 0; overflow: hidden; container-type: size; opacity: 0; }
+.home-brand-vimeo[data-playing] { opacity: 1; }
+.home-brand-vimeo iframe {
+  --aspect: 1.7778;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * var(--aspect)));
+  height: max(100cqh, calc(100cqw / var(--aspect)));
+  transform: translate(-50%, -50%);
+  border: 0;
+}
+.home-brand-vimeo iframe.home-brand-vimeo-portrait { --aspect: .5625; }
 
-/* Image scrolls away to reveal the still helix behind it */
+/* Image scrolls away to reveal the property copy. */
 .helix-reveal-image { position: relative; height: 100vh; height: 100svh; overflow: hidden; will-change: clip-path; }
 .helix-reveal-image .photo { position: absolute; inset: 0; aspect-ratio: auto; }
-.helix-reveal-stage { position: relative; height: 200vh; }
+.helix-reveal-stage { position: relative; height: 200svh; }
 .helix-reveal-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 35vh; background: linear-gradient(to bottom, transparent, rgb(255 255 255 / .9)); pointer-events: none; }
 .helix-reveal-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 .helix-reveal-copy { grid-column: 2; max-width: 38rem; padding-right: var(--gutter); }
@@ -241,9 +254,9 @@ footer a:hover { text-decoration: underline; }
 .helix-reveal-copy .eyebrow { margin-bottom: 1rem; }
 .helix-reveal-copy p:not(.eyebrow) { color: var(--ink); font-size: clamp(1rem, 1.45vw, 1.4rem); line-height: 1.35; letter-spacing: -.01em; }
 @media (max-width: 760px) {
-  .helix-reveal-sticky { grid-template-columns: 1fr; align-items: end; }
-  .helix-reveal-photo { grid-column: 1; grid-row: 1; align-self: start; width: 46vw; margin: 16vh 0 0 var(--gutter); }
-  .helix-reveal-copy { grid-column: 1; margin: 0 var(--gutter) 12vh; padding: 1.2rem 1.3rem; background: rgb(255 255 255 / .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 6px; }
+  .helix-reveal-sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: clamp(12px, 7svh, 70px) var(--gutter); gap: .75rem; }
+  .helix-reveal-photo { grid-column: 1; grid-row: 1; align-self: center; width: min(46vw, 29svh); max-height: 100%; margin: 0; }
+  .helix-reveal-copy { grid-column: 1; grid-row: 2; padding: 1.2rem 1.3rem; background: rgb(255 255 255 / .8); border-radius: 6px; }
 }
 .home-brand-symbol { position: absolute; }
 .home-brand-scene {
@@ -276,7 +289,7 @@ footer a:hover { text-decoration: underline; }
   grid-template-columns: minmax(0, 1fr) var(--brand-center-width) minmax(0, 1fr);
   align-items: center;
   color: #0c0c0c;
-  font: 400 min(8.85vw, 25vh, calc((94vw - var(--brand-center-width)) / 9.2))/1 var(--site-display-font);
+  font: 400 min(8.85vw, 25svh, calc((94vw - var(--brand-center-width)) / 9.2))/1 var(--site-display-font);
 }
 .home-brand-word {
   display: flex;
@@ -310,8 +323,7 @@ footer a:hover { text-decoration: underline; }
   position: relative;
   display: grid;
   grid-template-columns: 2fr 1fr;
-  height: 100vh;
-  height: 100svh;
+  min-height: 100svh;
   overflow: hidden;
 }
 .interiors-panel {
@@ -381,7 +393,7 @@ footer a:hover { text-decoration: underline; }
 .interiors-layer img { transform: scale(1.14); transition: transform 1.3s cubic-bezier(.22, 1, .36, 1); }
 .interiors-layer[data-shown] img, .interiors-layer:first-child img { transform: none; }
 
-/* Triptych intro, desktop only (data-motion="strips") */
+/* Triptych intro */
 .interiors-strips { display: none; }
 .home-interiors[data-motion="strips"] .interiors-strips {
   position: absolute; inset: 0; z-index: 3; display: flex; pointer-events: none; will-change: transform;
@@ -390,19 +402,21 @@ footer a:hover { text-decoration: underline; }
 .interiors-strip .photo { position: absolute; inset: 0; aspect-ratio: auto; }
 
 @media (max-width: 900px), (max-height: 619px) {
-  .interiors-stage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 38%) 1fr; }
-  .interiors-media { grid-row: 1; }
-  .interiors-panel { grid-row: 2; justify-content: flex-start; padding: clamp(18px, 3vh, 28px) var(--gutter) clamp(18px, 3vh, 28px); }
+  .interiors-panel { padding: clamp(16px, 3svh, 28px) var(--gutter); }
   .home-interiors .interiors-title { font-size: clamp(1.6rem, 7.2vw, 2.6rem); }
   .interiors-detail { margin-top: clamp(14px, 2.5vh, 24px); }
   .home-interiors .interiors-item h3 { font-size: clamp(1.15rem, 5vw, 1.5rem); }
   .interiors-item p { line-height: 1.55; }
   .interiors-index { margin-top: clamp(14px, 2.5vh, 24px); gap: 8px; }
-  .interiors-index button { flex-direction: column; gap: .1rem; font-size: .7rem; padding-bottom: .5rem; }
+  .interiors-index button { flex-direction: column; gap: .1rem; min-height: 44px; font-size: .7rem; padding-bottom: .5rem; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .interiors-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: min(36svh, 55vw) auto; }
+  .interiors-media { grid-row: 1; }
+  .interiors-panel { grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .interiors-layer, .interiors-layer img, .interiors-item { transition: none; }
-  .interiors-stage { height: auto; min-height: 100svh; }
 }
 .portrait { aspect-ratio: 1.5; margin-bottom: .9rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .42rem; margin: 1.1rem 0 1.5rem; }
@@ -424,20 +438,43 @@ footer a:hover { text-decoration: underline; }
 .portfolio .card-copy { padding: 1rem; background: var(--white); border-radius: 0 0 5px 5px; flex: 1; }
 .portfolio .project-card { display: flex; flex-direction: column; }
 /* Mirror of .home-story: details left, full-bleed image right */
-.home-tour { display: grid; grid-template-columns: 48fr 52fr; min-height: 100vh; }
+.home-tour { display: grid; grid-template-columns: 48fr 52fr; min-height: 100svh; }
 .home-tour-copy { align-self: center; min-width: 0; padding: clamp(44px, 6vw, 112px) 5vw clamp(44px, 6vw, 112px) max(var(--gutter), 5vw); }
 .home-tour-copy > * { max-width: 34rem; }
-.home-tour .home-tour-photo { aspect-ratio: auto; min-height: 100vh; border-radius: 0; }
-@media (max-width: 820px) {
-  .home-tour { grid-template-columns: 1fr; min-height: 0; }
-  .home-tour .home-tour-photo { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
-  .home-tour-copy { padding: clamp(32px, 8vw, 56px) var(--gutter); }
-}
+.home-tour-copy:focus-within > * { opacity: 1 !important; transform: none !important; }
+.home-tour .home-tour-photo { aspect-ratio: auto; border-radius: 0; }
 .home-tour-options { margin: 1.45rem 0; }
 .home-tour-options > div { padding: .8rem 0; border-top: 1px solid rgb(255 255 255 / 24%); }
 .home-tour-options > div:last-child { border-bottom: 1px solid rgb(255 255 255 / 24%); }
 .home-tour-options dt { font-size: 1.125rem; }
 .home-tour-options dd { margin: .2rem 0 0; font-size: .95rem; color: var(--pale); }
+@media (max-width: 820px) and (orientation: portrait) {
+  .home-tour { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .home-tour .home-tour-photo { order: -1; height: min(66vw, 32svh); }
+  .home-tour-copy { padding: clamp(20px, 4svh, 42px) var(--gutter); }
+}
+@media (max-width: 820px) and (orientation: portrait), (max-height: 550px) and (orientation: landscape) {
+  .home-tour-copy > p { font-size: .9rem; line-height: 1.45; }
+  .home-tour-options { margin-block: .9rem; }
+  .home-tour-options > div { padding-block: .55rem; }
+  .home-tour-options dt { font-size: 1rem; }
+  .home-tour-options dd { font-size: .85rem; line-height: 1.45; }
+}
+@media (max-width: 380px) and (max-height: 650px) and (orientation: portrait) {
+  .home-tour .home-tour-photo { height: 22svh; }
+  .home-tour-copy { padding-block: 16px; }
+  .home-tour-copy h2 { margin-bottom: .3em; }
+  .home-tour-options { margin-block: .65rem; }
+  .home-tour-copy > .button { margin-top: 0; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .home-tour { grid-template-columns: 55fr 45fr; }
+  .home-tour-copy { padding: 1rem var(--gutter); }
+  .home-tour-copy h2 { margin-bottom: .3em; }
+  .home-tour-options { margin-block: .65rem; }
+  .home-tour-options > div { padding-block: .45rem; }
+  .home-tour-copy > .button { margin-top: 0; }
+}
 .sydney-banner {
   position: relative;
   isolation: isolate;
@@ -599,7 +636,7 @@ footer a:hover { text-decoration: underline; }
   .header-inner { min-height: 63px; flex-wrap: wrap; row-gap: 0; padding-block: 10.5px; }
   .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; align-items: center; background: var(--white); border: 1px solid var(--rim); margin-left: auto; }
   .menu-toggle span { width: 17px; height: 2px; background: var(--ink); }
-  .nav { display: none; flex: 0 0 100%; order: 1; background: var(--white); border: 1px solid var(--rim); margin-top: .65rem; padding: .65rem; flex-direction: column; gap: .15rem; }
+  .nav { display: none; flex: 0 0 100%; order: 1; background: var(--white); border: 1px solid var(--rim); margin-top: .65rem; padding: .65rem; flex-direction: column; gap: .15rem; max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior-y: contain; }
   .nav.open { display: flex; }
   .header .nav a { padding: .55rem .7rem; font-size: 1.125rem; }
   .nav a[aria-current] { background: var(--muted); }
@@ -619,22 +656,30 @@ footer a:hover { text-decoration: underline; }
   .gallery .photo:first-child { grid-column: span 2; }
   .footer-grid { row-gap: 1.35rem; }
   .footer-base { align-items: flex-start; flex-direction: column; }
+  .home-projects, .home-journal { min-height: 0; }
+  .enquiry-form :is(input, select, textarea):not([type="checkbox"], [type="radio"]) { min-width: 0; font-size: max(1rem, 16px); }
 }
 
 @media (max-width: 440px) {
   .portfolio, .article-grid, .section > .wrap > .cols-3 { grid-template-columns: 1fr; }
-  .form-site, .form-careers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .actions { align-items: flex-start; }
+  .form-site, .form-careers, .form-journal { grid-template-columns: minmax(0, 1fr); }
 }
 
 
 .interiors-hero h1 { max-width: 16ch; }
 .scheme { align-items: start; }
 
-@media (max-width: 760px) {
-  .home-story { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .home-story .photo { aspect-ratio: 4 / 3; }
-  .home-story-copy { padding: 2.5rem var(--gutter) 3rem; }
+@media (max-width: 820px) and (orientation: portrait) {
+  .home-story { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .home-story .photo { height: min(75vw, 40svh); }
+  .home-story-copy { padding: clamp(20px, 4svh, 42px) var(--gutter); }
+}
+@media (max-width: 380px) {
+  .home-story .button { padding-inline: .85rem; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .home-story-copy { padding-block: 1rem; }
 }
 
 .hero-reveal { overflow: clip; }
@@ -793,22 +838,21 @@ footer a:hover { text-decoration: underline; }
 .what-we-do[data-motion] .what-we-do-stage { padding-bottom: 0; }
 .what-we-do[data-motion] .what-we-do-view {
   position: relative;
-  --edge-inset: max(0%, calc(var(--entry-inset, 38%) - var(--open-inset, 0%)));
   width: 100%;
   overflow: clip;
+}
+.what-we-do[data-motion] .what-we-do-panel:first-child { background: transparent; }
+.what-we-do[data-motion] .what-we-do-panel:first-child .photo {
+  --edge-inset: max(0%, calc(var(--entry-inset, 38%) - var(--open-inset, 0%)));
   clip-path: inset(0 var(--edge-inset));
 }
 .what-we-do[data-motion] .what-we-do-track { display: flex; gap: 0; will-change: transform; backface-visibility: hidden; }
-.what-we-do[data-motion] .what-we-do-panel { flex: 0 0 100%; min-height: 100vh; }
+.what-we-do[data-motion] .what-we-do-panel { flex: 0 0 100%; min-height: 100svh; }
 @media (max-width: 700px) {
   .what-we-do-track { grid-template-columns: 1fr; }
 }
 
-/* ---------- Helix thread ----------
-   One helix runs behind the home page; every section lets it through
-   differently, so it reads as one connected element:
-   hero + reveal: crisp · projects: frosted glass · story + service cards stay solid ·
-   what we do / tour / interiors / faq: tinted ghost · reviews + journal: light frost */
+/* ---------- Home section backgrounds ---------- */
 .what-we-do, .what-we-do-stage { background: rgb(255 255 255 / .9); }
 .what-we-do-stage { background: transparent; }
 .home-projects { background: rgb(255 255 255 / .72); }
@@ -834,8 +878,8 @@ footer a:hover { text-decoration: underline; }
    The 5s failsafe animation reveals everything if the script never runs. */
 .home-intro { display: none; }
 body:has(.home-intro) .header { transition: transform .28s ease, opacity .9s ease, visibility 0s; }
-body:has(.home-intro) .helix-stage { transition: opacity 1.6s ease; }
-body:has(.home-intro[data-phase="letters"]) :is(.header, .helix-stage) {
+body:has(.home-intro) .home-brand-media { transition: opacity 1.6s ease; }
+body:has(.home-intro[data-phase="letters"]) :is(.header, .home-brand-media) {
   opacity: 0;
   visibility: hidden;
   animation: home-intro-failsafe 0s 5s forwards;

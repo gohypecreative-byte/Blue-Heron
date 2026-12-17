@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { getLenis } from "./smooth-scroll";
 
@@ -10,9 +11,9 @@ let played = false;
 
 /**
  * Loading intro for the home hero, in the spirit of AIR's:
- *   1. "letters": white screen, nav + helix + mark hidden; the BLUE HERON
+ *   1. "letters": nav, hero video and mark hidden; the BLUE HERON
  *      letters slide in packed from the left edge and spread to their places.
- *   2. "done": helix, 3D mark and the (unchanged) header fade in.
+ *   2. "done": hero video, 3D mark and header fade in.
  *
  * The hidden states live in globals.css ("Home intro") keyed off this
  * marker's data-phase, so they apply from the very first paint.
@@ -45,9 +46,14 @@ export function HomeIntro() {
 
     const lenis = getLenis();
     lenis?.stop();
-    const release = () => lenis?.start();
-
-    const timeline = gsap.timeline({ onComplete: release });
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        if (!lenis) return;
+        lenis.start();
+        // The returning scrollbar changes the space available to pinned sections.
+        ScrollTrigger.refresh();
+      },
+    });
     timeline
       .fromTo(letters, { x: (i) => offsets[i], opacity: 0 }, {
         x: 0,
@@ -64,7 +70,7 @@ export function HomeIntro() {
       // Interrupted (e.g. React Strict Mode's dev re-run): let the next mount replay it.
       if (timeline.progress() < 1) played = false;
       timeline.kill();
-      release();
+      lenis?.start();
     };
   });
 

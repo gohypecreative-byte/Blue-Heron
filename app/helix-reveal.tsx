@@ -7,8 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { Photo } from "./site";
 
 /**
- * Full-bleed image that settles into view, then scrolls away to reveal the
- * fixed helix (see helix/helix-layer.tsx) standing still behind it.
+ * Full-bleed image that opens as it scrolls into view.
  */
 export function HelixReveal() {
   const root = useRef<HTMLDivElement>(null);
@@ -26,13 +25,14 @@ export function HelixReveal() {
       gsap.fromTo(".helix-reveal-image img", { scale: 1.45, yPercent: 8 }, {
         scale: 1, yPercent: 0, ease: "power2.out", scrollTrigger: enter,
       });
-      // Copy rises in once the helix is uncovered, and eases out before the section ends.
+      /* Animation for the commented-out Residential · Commercial section.
       gsap.timeline({
         scrollTrigger: { trigger: ".helix-reveal-stage", start: "top 55%", end: "bottom bottom", scrub: 0.6 },
       })
         .fromTo(".helix-reveal-copy > *", { opacity: 0, y: 48 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.5, ease: "power2.out" })
         .to({}, { duration: 0.6 })
         .to(".helix-reveal-copy > *", { opacity: 0, y: -32, stagger: 0.06, duration: 0.35, ease: "power1.in" });
+      */
     });
 
     return () => motion.revert();
@@ -42,13 +42,13 @@ export function HelixReveal() {
     <div className="helix-reveal-image">
       <Photo name="what-we-do-glass-partnerships" alt="Curved blue glass residential and commercial towers" sizes="100vw" />
     </div>
-    <section className="helix-reveal-stage" aria-label="Residential and commercial">
+    {/* <section className="helix-reveal-stage" aria-label="Residential and commercial">
       <div className="helix-reveal-sticky">
         <div className="helix-reveal-copy">
           <p className="eyebrow">Residential · Commercial</p>
           <p>Terraces, townhouses and workplaces shaped by their street, their light and the people who use them. Every project is planned to add lasting value to the suburb around it.</p>
         </div>
       </div>
-    </section>
+    </section> */}
   </div>;
 }

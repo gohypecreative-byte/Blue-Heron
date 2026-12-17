@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prebuilt WebGL helix bundle (minified vendor output).
+    "app/helix/helix-background.js",
   ]),
 ]);
 

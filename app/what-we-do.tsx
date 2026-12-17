@@ -37,13 +37,11 @@ export function WhatWeDo() {
         activeIndex = index;
         links.forEach((link, linkIndex) => { link.tabIndex = linkIndex === index ? 0 : -1; });
       };
+      gsap.set(track, { force3D: true });
       updateActiveLink();
 
       const offset = () => Math.min(200, window.innerWidth * 0.14);
-      gsap.from(".what-we-do-intro h2", {
-        x: () => -offset(), opacity: 0, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: ".what-we-do-intro", start: "top 82%", toggleActions: "play none none reverse" },
-      });
+      // The heading itself gets the shared word reveal (heading-reveal.tsx).
       gsap.from(".what-we-do-intro p", {
         x: offset, opacity: 0, duration: 1, ease: "power3.out",
         scrollTrigger: { trigger: ".what-we-do-intro", start: "top 80%", toggleActions: "play none none reverse" },
@@ -54,27 +52,23 @@ export function WhatWeDo() {
         scrollTrigger: { trigger: stage, start: "top 72%", end: "top top", scrub: 0.65 },
       });
 
-      const slideshow = gsap.timeline({
+      gsap.timeline({
         onUpdate: updateActiveLink,
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => "+=" + window.innerHeight * 2.25,
+          end: () => "+=" + window.innerHeight * 3.2,
           pin: true,
-          scrub: 0.65,
+          // Free, continuous glide: the track follows the scroll 1:1 (Lenis smooths the input,
+          // scrub adds a soft catch-up) with no per-panel stops.
+          scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       })
-        .to(view, { "--open-inset": "17%", duration: 0.55, ease: "sine.out" })
-        .to({}, { duration: 0.32 });
-
-      panels.slice(1).forEach((_, index) => {
-        const progress = (index + 1) / (panels.length - 1);
-        slideshow
-          .to(track, { x: () => (view.clientWidth - track.scrollWidth) * progress, duration: 0.54, ease: "none" })
-          .to({}, { duration: progress === 1 ? 0.55 : 0.24 });
-      });
+        .to(view, { "--open-inset": "17%", duration: 0.4, ease: "sine.out" })
+        .to(track, { x: () => view.clientWidth - track.scrollWidth, duration: panels.length - 1, ease: "none" }, 0.25)
+        .to({}, { duration: 0.2 });
 
       return () => {
         delete element.dataset.motion;

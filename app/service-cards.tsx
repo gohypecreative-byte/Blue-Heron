@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -8,10 +8,33 @@ import { homeServices, promiseLines } from "./content";
 import { Photo } from "./site";
 
 const slotNames = ["center", "right", "hidden", "left"] as const;
+/** Auto-advance interval for the card carousel. */
+const AUTOPLAY_MS = 1000;
 
 export function ServiceCards() {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(1);
+  const paused = useRef(false);
+
+  // Auto-advance while the section is on screen; pause on hover/focus, hidden tab or reduced motion.
+  useEffect(() => {
+    const element = section.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.35 });
+    observer.observe(element);
+
+    const timer = window.setInterval(() => {
+      if (!visible || paused.current || document.hidden) return;
+      setActive((current) => (current + 1) % homeServices.length);
+    }, AUTOPLAY_MS);
+
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+    };
+  }, []);
 
   function moveWithPointer(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse") return;
@@ -43,7 +66,15 @@ export function ServiceCards() {
     className="section service-cards"
     aria-labelledby="home-services-heading"
     onPointerMove={moveWithPointer}
-    onPointerLeave={(event) => event.currentTarget.style.removeProperty("--service-pointer-x")}
+    onPointerOver={(event) => {
+      if (event.pointerType === "mouse") paused.current = !!(event.target as Element).closest(".service-card");
+    }}
+    onPointerLeave={(event) => {
+      paused.current = false;
+      event.currentTarget.style.removeProperty("--service-pointer-x");
+    }}
+    onFocus={() => { paused.current = true; }}
+    onBlur={() => { paused.current = false; }}
   >
     <h2 id="home-services-heading" className="service-cards-title">
       {promiseLines.map((line) => <span key={line}><span>{line}{" "}</span></span>)}

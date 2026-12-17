@@ -6,6 +6,13 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
+let activeLenis: Lenis | null = null;
+
+/** The running Lenis instance (null under reduced motion or before mount). */
+export function getLenis() {
+  return activeLenis;
+}
+
 export function SmoothScroll() {
   const pathname = usePathname();
 
@@ -22,6 +29,7 @@ export function SmoothScroll() {
         stopInertiaOnNavigate: true,
         prevent: (element) => element.matches("textarea, select"),
       });
+      activeLenis = scroll;
       const tick = (seconds: number) => scroll.raf(seconds * 1000);
       const unsubscribe = scroll.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick, false, true);
@@ -31,6 +39,7 @@ export function SmoothScroll() {
         gsap.ticker.remove(tick);
         unsubscribe();
         scroll.destroy();
+        if (activeLenis === scroll) activeLenis = null;
       };
     });
 

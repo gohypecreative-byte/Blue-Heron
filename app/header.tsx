@@ -20,7 +20,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
     const element = header.current;
     if (!element) return;
 
-    const hero = home ? document.querySelector(".home-brand-hero") : null;
+    const hero = home ? document.querySelector(".air-hero, .home-brand-hero") : null;
     let lastPosition = Math.max(0, window.scrollY);
     let frame = 0;
 

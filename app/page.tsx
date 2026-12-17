@@ -5,6 +5,7 @@ import { HeroReveal } from "./hero-reveal";
 import { HomeBrandBackground } from "./home-brand-background";
 import { HomeFaq } from "./home-faq";
 import { HomeInteriors } from "./home-interiors";
+import { HomeTour } from "./home-tour";
 import { HomeReviews } from "./home-reviews";
 import { ServiceCards } from "./service-cards";
 import { SydneyBanner } from "./sydney-banner";
@@ -59,20 +60,7 @@ export default function Home() {
     </div>
     <WhatWeDo />
     <Section className="home-projects"><ProjectExplorer home /></Section>
-    <Section tone="blue" className="home-tour">
-      <div className="split">
-        <Photo name="living" alt="Illustrative living room with timber finishes and glass doors opening onto a garden" className="home-tour-photo" />
-        <div className="home-tour-copy">
-          <h2>Request a property tour</h2>
-          <p>Explore a Blue Heron home with our team. Choose how you’d like to visit when you send your request.</p>
-          <dl className="home-tour-options">
-            <div><dt>Online tour</dt><dd>Join a live video call to review floor plans and finishes and ask questions.</dd></div>
-            <div><dt>In-person visit</dt><dd>Meet our team for a private tour of the site or display home.</dd></div>
-          </dl>
-          <Button href={register} style="light">Request a tour</Button>
-        </div>
-      </div>
-    </Section>
+    <HomeTour />
     <HomeInteriors />
     <SydneyBanner>
       <Photo name="banner-sydney" className="sydney-banner-image" sizes="100vw" />

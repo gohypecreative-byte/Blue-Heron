@@ -190,6 +190,11 @@ footer a:hover { text-decoration: underline; }
 .section-head h2 { margin: .2em 0 0; font-size: clamp(.95rem, 1.35vw, 1.35rem); }
 .section-head .filters { margin: 0; }
 .home-projects { min-height: 120vh; }
+.home-tour-track { position: relative; min-height: 200vh; background: var(--blue); }
+.home-tour-track > .home-tour { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; }
+.home-tour-media { position: relative; }
+.home-tour-photo-secondary { position: absolute; inset: 0; opacity: 0; transition: opacity .65s ease; }
+.home-tour-media[data-step="2"] .home-tour-photo-secondary { opacity: 1; }
 .photo { position: relative; isolation: isolate; overflow: hidden; background: var(--mist); aspect-ratio: 1.56; }
 .photo.warm { background: var(--sand); }
 .photo img { object-fit: cover; }

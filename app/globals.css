@@ -203,7 +203,7 @@ footer a:hover { text-decoration: underline; }
 .home-brand-hero {
   --brand-mark-width: min(38vw, 30vh);
   position: relative;
-  min-height: 110vh;
+  height: 110vh;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -212,37 +212,14 @@ footer a:hover { text-decoration: underline; }
     linear-gradient(to bottom, transparent 77%, var(--white)),
     radial-gradient(ellipse at 50% 48%, #e7f0f4, #fafcfd 55%, var(--white) 82%);
 }
-.home-brand-background,
-.home-brand-vimeo {
-  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-}
 .home-brand-background {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
 }
-.home-brand-vimeo {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  container-type: size;
-  pointer-events: none;
-  opacity: 0;
-}
-.home-brand-vimeo[data-playing] { opacity: 1; }
-.home-brand-vimeo iframe {
-  --aspect: 1.7778;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100cqw, calc(100cqh * var(--aspect)));
-  height: max(100cqh, calc(100cqw / var(--aspect)));
-  transform: translate(-50%, -50%);
-  border: 0;
-}
-.home-brand-vimeo iframe.home-brand-vimeo-portrait { --aspect: .5625; }
 .home-brand-symbol { position: absolute; }
 .home-brand-scene {
   position: relative;

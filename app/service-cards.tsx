@@ -79,6 +79,9 @@ export function ServiceCards() {
     <h2 id="home-services-heading" className="service-cards-title">
       {promiseLines.map((line) => <span key={line}><span>{line}{" "}</span></span>)}
     </h2>
+    <p className="service-cards-lead">
+      Every home and commercial place is shaped around the people who use it — from site selection and architecture through to interiors and handover.
+    </p>
     <div id="home-services-gallery" className="service-cards-track" role="region" aria-label="Service gallery">
       {homeServices.map(([title, image, alt, description], index) => {
         const slot = slotNames[(index - active + homeServices.length) % homeServices.length];

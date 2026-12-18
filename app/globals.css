@@ -907,3 +907,89 @@ main .home-story h1 { white-space: normal; margin-bottom: .45em; }
 /* Word-by-word heading reveal (heading-reveal.tsx) */
 .hr-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .hr-word { display: inline-block; will-change: transform; }
+
+.tower-background-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Keep 3D tower background visible across light sections */
+.home-story,
+.what-we-do,
+.what-we-do-stage,
+.section:not(.blue):not(.muted):not(.service-cards) {
+  background: transparent;
+}
+
+.home-story .home-story-copy h1 {
+  font-family: var(--site-display-font);
+  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.home-story .home-story-copy {
+  padding-left: clamp(64px, 9vw, 150px);
+}
+
+.service-cards {
+  min-height: 150vh;
+  padding-top: clamp(2.5rem, 4vw, 4rem);
+}
+
+main .service-cards .service-cards-title {
+  font-family: var(--site-display-font);
+  font-size: clamp(1.045rem, 1.485vw, 1.485rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.service-cards-lead {
+  width: min(100%, 1960px);
+  margin: .75rem 0 1.5rem;
+  padding-inline: var(--service-gutter);
+  max-width: calc(62ch + 2 * var(--service-gutter));
+  font-size: clamp(.82rem, 1.02vw, .96rem);
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: .85;
+  text-align: left;
+}
+
+.service-cards .service-cards-title span {
+  display: inline;
+}
+
+.what-we-do-caption h3 {
+  font-size: clamp(0.912rem, 1.3984vw, 1.368rem);
+}
+
+.what-we-do-caption p {
+  font-size: clamp(0.76rem, 1.0032vw, 0.95rem);
+}
+
+.what-we-do-caption .button {
+  font-size: 0.7885rem;
+}
+
+main .home-projects .section-head h2 {
+  font-size: clamp(0.95rem, 1.35vw, 1.35rem);
+}
+
+.home-projects > .wrap {
+  max-width: none;
+  width: 100%;
+  padding-inline: 10px;
+}
+
+main .home-tour .home-tour-copy h2 {
+  font-size: clamp(0.969rem, 1.377vw, 1.377rem);
+  white-space: nowrap;
+}
+
+.home-tour .button.light:hover {
+  background: var(--blue);
+  border-color: var(--white);
+  color: var(--white);
+}

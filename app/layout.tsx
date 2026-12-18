@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Footer, Header } from "./site";
 import { SmoothScroll } from "./smooth-scroll";
+import TowerBackground from "../public/blueheron-tower/blueheron-tower/TowerBackground";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -23,6 +24,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href={`https://use.typekit.net/${adobeFontsProject}.css`} precedence="default" />
       )}
       <SmoothScroll />
+      <TowerBackground
+        className="tower-background-layer"
+        colors={{
+          slab: "#cbd5e1",
+          column: "#475569",
+          glass: "#94a3b8",
+          grid: "#cbd5e1",
+        }}
+      />
       <Header />
       {children}
       <Footer />

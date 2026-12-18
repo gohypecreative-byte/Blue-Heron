@@ -1,0 +1,38 @@
+export type TowerTheme = 'light' | 'dark'
+
+export interface TowerColors {
+  background: string
+  slab: string
+  column: string
+  glass: string
+  grid: string
+  shadow: number
+}
+
+export interface TowerProgress {
+  level: number
+  floors: number
+  progress: number
+}
+
+export interface TowerBackgroundOptions {
+  floors?: number
+  twist?: number
+  theme?: TowerTheme
+  colors?: Partial<TowerColors>
+  offsetX?: number
+  introDuration?: number
+  crane?: boolean
+  scrollTarget?: Window | HTMLElement
+  onProgress?: (progress: TowerProgress) => void
+}
+
+export interface TowerBackgroundInstance {
+  setTheme(theme: TowerTheme, colors?: Partial<TowerColors>): void
+  destroy(): void
+}
+
+export function createTowerBackground(
+  container: HTMLElement,
+  options?: TowerBackgroundOptions,
+): TowerBackgroundInstance

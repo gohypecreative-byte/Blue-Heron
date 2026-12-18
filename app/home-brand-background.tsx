@@ -17,15 +17,16 @@ export function HomeBrandBackground() {
   }, []);
 
   return (
-    <video
-      className="home-brand-background"
-      src={shouldPlay ? "/video/HSGA-hero.mp4" : undefined}
-      poster="/video/HSGA-hero-poster.webp"
-      autoPlay={shouldPlay}
-      muted
-      loop
-      playsInline
-      aria-hidden="true"
-    />
+    <div className="home-brand-media" aria-hidden="true">
+      <video
+        className="home-brand-background"
+        src={shouldPlay ? "/video/HSGA-hero.mp4" : undefined}
+        poster="/video/HSGA-hero-poster.webp"
+        autoPlay={shouldPlay}
+        muted
+        loop
+        playsInline
+      />
+    </div>
   );
 }

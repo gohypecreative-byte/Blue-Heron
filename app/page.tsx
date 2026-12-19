@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { register } from "./content";
 import { ArticleCards, ProjectExplorer } from "./explorers";
 import { HeroReveal } from "./hero-reveal";
-import { HomeBrandBackground } from "./home-brand-background";
 import { HelixReveal } from "./helix-reveal";
 import { HomeIntro } from "./home-intro";
 import { HeadingReveal } from "./heading-reveal";
@@ -20,7 +19,6 @@ export default function Home() {
     <HomeIntro />
     <HeadingReveal />
     <section className="home-brand-hero" aria-label="Blue Heron Developments">
-      <HomeBrandBackground />
       <svg className="home-brand-symbol" width="0" height="0" aria-hidden="true">
         <symbol id="home-brand-ribbon" viewBox="0 0 232 512">
           <path fill="#28566d" d="M0 0 211 122 172 170 0 72Z" />

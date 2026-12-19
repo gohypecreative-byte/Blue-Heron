@@ -2,7 +2,7 @@
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  --site-display-font: "neue-haas-grotesk-display", "Neue Haas Grotesk Display Pro", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --site-display-font: var(--font-onest), var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   /* Blue Heron website palette from the supplied PDF */
   --white: #ffffff;
@@ -721,7 +721,7 @@ footer a:hover { text-decoration: underline; }
   width: var(--slot-width);
   height: calc(100% - 2 * var(--service-card-clearance));
   transform: translate(-50%, -50%) perspective(1200px) rotateY(var(--slot-turn)) scale(var(--slot-scale));
-  transition: left .55s ease, top .55s ease, width .55s ease, transform .55s cubic-bezier(.2, .7, .25, 1);
+  transition: left .37s ease, top .37s ease, width .37s ease, transform .37s cubic-bezier(.2, .7, .25, 1);
 }
 .service-card[data-slot="center"] { z-index: 1; }
 .service-card[data-slot="left"], .service-card[data-slot="right"] {
@@ -828,7 +828,7 @@ footer a:hover { text-decoration: underline; }
   width: 100%;
   overflow: clip;
 }
-.what-we-do[data-motion] .what-we-do-panel:first-child { background: transparent; }
+.what-we-do[data-motion] .what-we-do-panel:first-child { background: var(--white); }
 .what-we-do[data-motion] .what-we-do-panel:first-child .photo {
   --edge-inset: max(0%, calc(var(--entry-inset, 38%) - var(--open-inset, 0%)));
   clip-path: inset(0 var(--edge-inset));
@@ -840,10 +840,9 @@ footer a:hover { text-decoration: underline; }
 }
 
 /* ---------- Home section backgrounds ---------- */
-.what-we-do, .what-we-do-stage { background: rgb(255 255 255 / .9); }
-.what-we-do-stage { background: transparent; }
-.home-projects { background: rgb(255 255 255 / .72); }
-.home-tour-track { background: rgb(43 90 116 / .82); }
+.what-we-do, .what-we-do-stage { background: var(--white); }
+.home-projects { background: var(--white); }
+.home-tour-track { background: rgb(43 90 116); }
 .home-tour-track .home-tour.blue { background: transparent; }
 .home-interiors { background: rgb(244 239 231 / .82); }
 .home-faq { background: rgb(20 29 37 / .93); }
@@ -907,16 +906,6 @@ main .home-story h1 { white-space: normal; margin-bottom: .45em; }
 /* Word-by-word heading reveal (heading-reveal.tsx) */
 .hr-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .hr-word { display: inline-block; will-change: transform; }
-
-.tower-background-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-
-/* Keep 3D tower background visible across light sections */
-.home-story,
-.what-we-do,
-.what-we-do-stage,
-.section:not(.blue):not(.muted):not(.service-cards) {
-  background: transparent;
-}
 
 .home-story .home-story-copy h1 {
   font-family: var(--site-display-font);
@@ -993,3 +982,44 @@ main .home-tour .home-tour-copy h2 {
   border-color: var(--white);
   color: var(--white);
 }
+
+/* Clean, readable body copy: sentence case, slightly smaller, calm weight */
+main p, main .lead, .service-cards-lead, .what-we-do-caption p { text-transform: none; letter-spacing: 0; line-height: 1.6; }
+main .home-story .lead { font-size: clamp(.8rem, .9vw, .9rem); color: #333; }
+.home-story .home-story-copy h1 { font-size: clamp(.9rem, 1.15vw, 1.15rem); letter-spacing: .01em; }
+main .service-cards .service-cards-title { font-size: clamp(.9rem, 1.2vw, 1.2rem); }
+.service-cards-lead { font-size: clamp(.8rem, .9vw, .9rem); opacity: 1; }
+.what-we-do-caption h3 { font-size: clamp(.85rem, 1.1vw, 1.1rem); }
+.what-we-do-caption p { font-size: clamp(.78rem, .9vw, .9rem); }
+main .home-projects .section-head h2, main .home-tour .home-tour-copy h2 { font-size: clamp(.9rem, 1.15vw, 1.15rem); }
+
+/* Inspired by aircenter.space: Onest, small calm type, tight tracking, sentence-case headings */
+body { font-size: 15px; line-height: 1.6; font-weight: 400; text-transform: none; }
+h1, h2, h3, .eyebrow, .button, .header a, .footer a, .home-story .home-story-copy h1, main .service-cards .service-cards-title,
+main .home-projects .section-head h2, main .home-tour .home-tour-copy h2, .what-we-do-caption h3 { text-transform: none; font-weight: 500; letter-spacing: -.015em; }
+h1, h2 { font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1.15; }
+h3 { font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.eyebrow { text-transform: uppercase; letter-spacing: .02em; font-size: .72rem; font-weight: 500; }
+main .home-story .home-story-copy h1 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); line-height: 1.1; }
+main .home-story .lead { font-size: clamp(.9rem, 1vw, 1rem); color: #3a4650; max-width: 44ch; }
+main .service-cards .service-cards-title, main .home-projects .section-head h2, main .home-tour .home-tour-copy h2 { font-size: clamp(1.3rem, 2vw, 1.9rem); }
+.service-cards-lead, .what-we-do-caption p { font-size: clamp(.88rem, .95vw, .98rem); }
+.what-we-do-caption h3 { font-size: clamp(1.05rem, 1.4vw, 1.3rem); }
+.button { font-size: .85rem; font-weight: 500; text-transform: none; }
+.home-brand-wordmark { font-weight: 500; letter-spacing: -.02em; }
+
+/* Tighter spacing for the services intro */
+.service-cards { min-height: 0; align-content: start; gap: clamp(.75rem, 2vh, 1.25rem); padding-block: clamp(2rem, 5vh, 3.5rem); }
+.service-cards-lead { margin: 0 0 clamp(.5rem, 2vh, 1.25rem); }
+.service-cards .service-cards-description { margin-top: 0; }
+
+/* One permanent tower behind the page. Only the hero and the scroll/side-animated sections are
+   see-through so it reads as connected; every other section stays solid and covers it. */
+.tower-background-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.home-brand-hero,
+.home-story-overlap,
+.home-story,
+.service-cards,
+.what-we-do,
+.what-we-do-stage,
+.what-we-do[data-motion] .what-we-do-panel:first-child { background: transparent; }

@@ -267,12 +267,9 @@ export function createTowerBackground(container, options = {}) {
 
     const narrow = camera.aspect < 1
     const dist = narrow ? 40 : 21
-    // On narrow screens keep the whole tower inside the frame: shift toward the offset side, but
-    // stop where its outer edge (slab corners reach ~3.4 units from centre as it turns) meets the
-    // viewport edge.
-    const halfWidth = dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect
+    // Centred on narrow (portrait) screens; offset to the side on wider ones.
     tower.position.x = narrow
-      ? Math.sign(o.offsetX) * Math.max(0, Math.min(Math.abs(o.offsetX), halfWidth - 3.4))
+      ? 0
       : o.offsetX * Math.min(1.6, Math.max(1, 1.8 / camera.aspect))
     const camY = 2.4 + state.scrollSmooth * 7
     camera.position.set(state.mouseSmoothX * 1.2, camY - state.mouseSmoothY * 0.6, dist)

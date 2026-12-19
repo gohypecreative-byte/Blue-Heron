@@ -266,8 +266,14 @@ export function createTowerBackground(container, options = {}) {
     tower.rotation.y = (reduceMotion ? 0 : time * o.spinSpeed) + state.scrollSmooth * Math.PI * 0.9
 
     const narrow = camera.aspect < 1
-    const dist = narrow ? 30 : 21
-    tower.position.x = narrow ? o.offsetX * 0.8 : o.offsetX * Math.min(1.6, Math.max(1, 1.8 / camera.aspect))
+    const dist = narrow ? 40 : 21
+    // On narrow screens keep the whole tower inside the frame: shift toward the offset side, but
+    // stop where its outer edge (slab corners reach ~3.4 units from centre as it turns) meets the
+    // viewport edge.
+    const halfWidth = dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect
+    tower.position.x = narrow
+      ? Math.sign(o.offsetX) * Math.max(0, Math.min(Math.abs(o.offsetX), halfWidth - 3.4))
+      : o.offsetX * Math.min(1.6, Math.max(1, 1.8 / camera.aspect))
     const camY = 2.4 + state.scrollSmooth * 7
     camera.position.set(state.mouseSmoothX * 1.2, camY - state.mouseSmoothY * 0.6, dist)
     camera.lookAt(0, camY + 3.6, 0)

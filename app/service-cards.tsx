@@ -8,8 +8,9 @@ import { homeServices, promiseLines } from "./content";
 import { Photo } from "./site";
 
 const slotNames = ["center", "right", "hidden", "left"] as const;
-/** Auto-advance interval for the card carousel. */
+/** Auto-advance interval for the card carousel: brisk on desktop, calmer on phones. */
 const AUTOPLAY_MS = 1250 / 1.5;
+const AUTOPLAY_MOBILE_MS = 2800;
 
 export function ServiceCards() {
   const section = useRef<HTMLElement>(null);
@@ -25,10 +26,11 @@ export function ServiceCards() {
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.35 });
     observer.observe(element);
 
+    const interval = window.matchMedia("(max-width: 820px)").matches ? AUTOPLAY_MOBILE_MS : AUTOPLAY_MS;
     const timer = window.setInterval(() => {
       if (!visible || paused.current || document.hidden) return;
       setActive((current) => (current + 1) % homeServices.length);
-    }, AUTOPLAY_MS);
+    }, interval);
 
     return () => {
       window.clearInterval(timer);

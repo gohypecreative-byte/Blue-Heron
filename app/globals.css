@@ -1025,3 +1025,6 @@ main .service-cards .service-cards-title, main .home-projects .section-head h2, 
 
 /* Service cards slide over the pinned story, so they must stay opaque. */
 .service-cards { background: var(--salt-white); }
+
+/* Calmer card slide on phones */
+@media (max-width: 820px) { .service-card { transition-duration: .6s; } }

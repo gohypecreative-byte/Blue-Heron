@@ -14,12 +14,21 @@ import { ServiceCards } from "./service-cards";
 import { SydneyBanner } from "./sydney-banner";
 import { WhatWeDo } from "./what-we-do";
 import { Arrow, Button, Photo, Section } from "./site";
+import TowerBackground from "../public/blueheron-tower/blueheron-tower/TowerBackground";
 
 export default function Home() {
   return <main>
     <HomeIntro />
     <HeadingReveal />
     <section className="home-brand-hero" aria-label="Blue Heron Developments">
+      <TowerBackground
+        className="home-brand-tower"
+        offsetX={-6.4}
+        scrollDriven={false}
+        spinSpeed={0.4}
+        transparent
+        colors={{ background: "#eef4f7", slab: "#cbd5e1", column: "#475569", glass: "#94a3b8", grid: "#cbd5e1" }}
+      />
       <svg className="home-brand-symbol" width="0" height="0" aria-hidden="true">
         <symbol id="home-brand-ribbon" viewBox="0 0 232 512">
           <path fill="#28566d" d="M0 0 211 122 172 170 0 72Z" />

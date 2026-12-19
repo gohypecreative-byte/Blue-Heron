@@ -27,6 +27,8 @@ export interface TowerBackgroundOptions {
   scrollDriven?: boolean
   /** Continuous spin in radians per second. */
   spinSpeed?: number
+  /** Clear to a transparent canvas so the page background shows through. */
+  transparent?: boolean
   scrollTarget?: Window | HTMLElement
   onProgress?: (progress: TowerProgress) => void
 }

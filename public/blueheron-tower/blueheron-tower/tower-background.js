@@ -31,6 +31,7 @@ export function createTowerBackground(container, options = {}) {
     crane: true,
     scrollDriven: true,
     spinSpeed: 0.035,
+    transparent: false,
     scrollTarget: window,
     onProgress: null,
     ...options,
@@ -39,7 +40,7 @@ export function createTowerBackground(container, options = {}) {
   let palette = { ...(THEMES[o.theme] ?? THEMES.light), ...o.colors }
   const N = o.floors
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: o.transparent, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -138,7 +139,7 @@ export function createTowerBackground(container, options = {}) {
   scene.add(grid)
 
   function applyPalette() {
-    renderer.setClearColor(palette.background)
+    renderer.setClearColor(palette.background, o.transparent ? 0 : 1)
     scene.fog.color.set(palette.background)
     slabMat.color.set(palette.slab)
     colMat.color.set(palette.column)

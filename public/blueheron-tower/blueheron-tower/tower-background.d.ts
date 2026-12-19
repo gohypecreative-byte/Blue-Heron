@@ -23,6 +23,8 @@ export interface TowerBackgroundOptions {
   offsetX?: number
   introDuration?: number
   crane?: boolean
+  /** When false the tower builds and turns on its own and ignores page scroll. */
+  scrollDriven?: boolean
   scrollTarget?: Window | HTMLElement
   onProgress?: (progress: TowerProgress) => void
 }

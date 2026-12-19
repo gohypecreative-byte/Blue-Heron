@@ -29,6 +29,7 @@ export function createTowerBackground(container, options = {}) {
     offsetX: 1.6,
     introDuration: 4.5,
     crane: true,
+    scrollDriven: true,
     scrollTarget: window,
     onProgress: null,
     ...options,
@@ -197,13 +198,14 @@ export function createTowerBackground(container, options = {}) {
     state.last = now
     const kScroll = 1 - Math.exp(-dt * 5)
     const kMouse = 1 - Math.exp(-dt * 3)
+    if (!o.scrollDriven) state.scroll = 0
     state.scrollSmooth += (state.scroll - state.scrollSmooth) * kScroll
     if (Math.abs(state.scroll - state.scrollSmooth) < 0.0005) state.scrollSmooth = state.scroll
     state.mouseSmoothX += (state.mouseX - state.mouseSmoothX) * kMouse
     state.mouseSmoothY += (state.mouseY - state.mouseSmoothY) * kMouse
 
     const intro = reduceMotion ? 1 : easeOut(clamp01(time / o.introDuration))
-    const progress = reduceMotion ? 1 : intro * INTRO_SHARE + state.scrollSmooth * (1 - INTRO_SHARE)
+    const progress = reduceMotion ? 1 : o.scrollDriven ? intro * INTRO_SHARE + state.scrollSmooth * (1 - INTRO_SHARE) : intro
     const built = progress * N
     const twist = o.twist * (1 + (reduceMotion ? 0 : 0.12 * Math.sin(time * 0.35)))
 

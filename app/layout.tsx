@@ -35,7 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <SmoothScroll />
       <TowerBackground
         className="tower-background-layer"
-        offsetX={-3.2}
+        offsetX={-4.6}
+        scrollDriven={false}
         colors={{ slab: "#cbd5e1", column: "#475569", glass: "#94a3b8", grid: "#cbd5e1" }}
       />
       <Header />

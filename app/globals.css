@@ -1019,7 +1019,13 @@ main .service-cards .service-cards-title, main .home-projects .section-head h2, 
 .home-brand-hero,
 .home-story-overlap,
 .home-story,
-.service-cards,
 .what-we-do,
 .what-we-do-stage,
 .what-we-do[data-motion] .what-we-do-panel:first-child { background: transparent; }
+
+/* Service cards slide over the pinned story, so they must stay opaque. */
+.service-cards { background: var(--salt-white); }
+
+/* Blue Heron mark behind the "What we do" intro */
+.what-we-do-intro { position: relative; isolation: isolate; }
+.what-we-do-mark { position: absolute; z-index: -1; top: 50%; left: 50%; height: min(110%, 22rem); width: auto; translate: -50% -50%; opacity: 1; pointer-events: none; }

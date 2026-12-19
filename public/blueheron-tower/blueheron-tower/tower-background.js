@@ -30,6 +30,7 @@ export function createTowerBackground(container, options = {}) {
     introDuration: 4.5,
     crane: true,
     scrollDriven: true,
+    spinSpeed: 0.035,
     scrollTarget: window,
     onProgress: null,
     ...options,
@@ -262,7 +263,7 @@ export function createTowerBackground(container, options = {}) {
     hook.position.y = -hookDrop - 0.04
     crane.visible = o.crane && progress < 0.999
 
-    tower.rotation.y = (reduceMotion ? 0 : time * 0.035) + state.scrollSmooth * Math.PI * 0.9
+    tower.rotation.y = (reduceMotion ? 0 : time * o.spinSpeed) + state.scrollSmooth * Math.PI * 0.9
 
     const narrow = camera.aspect < 1
     const dist = narrow ? 30 : 21

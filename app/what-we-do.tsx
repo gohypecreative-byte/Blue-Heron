@@ -83,14 +83,6 @@ export function WhatWeDo() {
 
   return <section ref={section} className="what-we-do" aria-labelledby="what-we-do-title">
     <div className="wrap what-we-do-intro">
-      <svg className="what-we-do-mark" viewBox="0 0 232 512" aria-hidden="true">
-        <path fill="#28566d" d="M0 0 211 122 172 170 0 72Z" />
-        <path fill="#81a5b6" d="M172 170 221 142Q232 150 232 165V206L172 241Z" />
-        <path fill="#81a5b6" d="M0 142 62 178V206L10 236Q0 228 0 216Z" />
-        <path fill="#28566d" d="M10 236 62 206 211 292 172 341 25 256Q14 250 10 236Z" />
-        <path fill="#81a5b6" d="M172 341 221 313Q232 321 232 336V377L172 411Z" />
-        <path fill="#28566d" d="M0 311 62 347V475L0 512Z" />
-      </svg>
       <h2 id="what-we-do-title">What we do</h2>
       <p className="lead">{servicesIntroduction}</p>
     </div>

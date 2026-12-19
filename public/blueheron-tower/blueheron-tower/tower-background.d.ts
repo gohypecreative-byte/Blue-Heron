@@ -25,6 +25,8 @@ export interface TowerBackgroundOptions {
   crane?: boolean
   /** When false the tower builds and turns on its own and ignores page scroll. */
   scrollDriven?: boolean
+  /** Continuous spin in radians per second. */
+  spinSpeed?: number
   scrollTarget?: Window | HTMLElement
   onProgress?: (progress: TowerProgress) => void
 }

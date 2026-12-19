@@ -1028,3 +1028,19 @@ main .service-cards .service-cards-title, main .home-projects .section-head h2, 
 
 /* Calmer card slide on phones */
 @media (max-width: 820px) { .service-card { transition-duration: .6s; } }
+
+/* ---------- Hero mark + wordmark dock into the header logo (home-brand-dock.tsx) ---------- */
+.home-brand-hero[data-dock] { isolation: auto; }
+.home-brand-hero[data-dock] :is(.home-brand-scene, .home-brand-wordmark) {
+  position: fixed;
+  z-index: 11; /* above the header (10) while flying into the logo slot */
+  left: 50%;
+  top: 55vh;
+  pointer-events: none;
+}
+.home-brand-hero[data-dock] .home-brand-wordmark {
+  grid-template-columns: minmax(0, 1fr) var(--dock-gap, var(--brand-center-width)) minmax(0, 1fr);
+}
+/* The real header logo swaps in the moment the pieces land (no fade, so nothing disappears). */
+body:has(.home-brand-hero[data-dock]:not([data-docked])) .header .brand img { opacity: 0; }
+.home-brand-hero[data-docked] :is(.home-brand-scene, .home-brand-wordmark) { opacity: 0; }

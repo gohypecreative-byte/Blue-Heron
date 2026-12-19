@@ -3,6 +3,7 @@ import { register } from "./content";
 import { ArticleCards, ProjectExplorer } from "./explorers";
 import { HeroReveal } from "./hero-reveal";
 import { HelixReveal } from "./helix-reveal";
+import { HomeBrandDock } from "./home-brand-dock";
 import { HomeIntro } from "./home-intro";
 import { HeadingReveal } from "./heading-reveal";
 import { HomeFaq } from "./home-faq";
@@ -51,6 +52,7 @@ export default function Home() {
         ))}
       </div>
     </section>
+    <HomeBrandDock />
     <div className="home-story-overlap">
       <HeroReveal><section className="home-story">
         <Photo name="home-service-luxury-commercial" alt="Illustration of a contemporary commercial building with a curved glass façade reflecting the blue sky" sizes="(max-width: 820px) and (orientation: portrait) 100vw, 52vw" />

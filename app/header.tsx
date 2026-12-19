@@ -30,7 +30,13 @@ function SiteHeader({ pathname }: { pathname: string }) {
 
       const position = Math.max(0, window.scrollY);
       const distance = position - lastPosition;
-      if (Math.abs(distance) >= 6 || (position === 0 && distance < 0)) {
+      // On the home page keep the header in view while the hero is on screen, so the hero's
+      // logo can be seen docking into it (home-brand-dock.tsx).
+      const inHero = !!hero && hero.getBoundingClientRect().bottom > 0;
+      if (inHero) {
+        element.removeAttribute("data-hidden");
+        lastPosition = position;
+      } else if (Math.abs(distance) >= 6 || (position === 0 && distance < 0)) {
         element.toggleAttribute("data-hidden", distance > 0);
         lastPosition = position;
       }

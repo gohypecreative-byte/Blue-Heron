@@ -285,7 +285,8 @@ footer a:hover { text-decoration: underline; }
 .home-brand-word + .home-brand-word { grid-column: 3; }
 @media (prefers-reduced-motion: no-preference) {
   .home-brand-scene { animation: home-brand-reveal 1s ease-out both; }
-  .home-brand-mark { animation: home-brand-turn 4.6s cubic-bezier(.36, .06, .24, 1) both; }
+  /* Turn in once, then keep spinning slowly in a loop. */
+  .home-brand-mark { animation: home-brand-turn 4.6s cubic-bezier(.36, .06, .24, 1) both, home-brand-spin 16s linear 4.6s infinite; }
   .home-brand-word {
     --entrance-offset: -7vw;
     animation: home-brand-letters 1.6s cubic-bezier(.2, .8, .25, 1) 1.65s both;
@@ -299,6 +300,10 @@ footer a:hover { text-decoration: underline; }
   0% { transform: scale(.76) rotateX(16deg) rotateY(-62deg) rotateZ(-12deg); }
   60% { transform: scale(1.06) rotateX(-8deg) rotateY(240deg) rotateZ(4deg); }
   100% { transform: scale(1) rotateX(0) rotateY(360deg) rotateZ(0); }
+}
+@keyframes home-brand-spin {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(360deg); }
 }
 @keyframes home-brand-letters {
   from { opacity: 0; transform: translateX(var(--entrance-offset)); }
@@ -1013,16 +1018,6 @@ main .service-cards .service-cards-title, main .home-projects .section-head h2, 
 .service-cards-lead { margin: 0 0 clamp(.5rem, 2vh, 1.25rem); }
 .service-cards .service-cards-description { margin-top: 0; }
 
-/* One permanent tower behind the page. Only the hero and the scroll/side-animated sections are
-   see-through so it reads as connected; every other section stays solid and covers it. */
-.tower-background-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.home-brand-hero,
-.home-story-overlap,
-.home-story,
-.what-we-do,
-.what-we-do-stage,
-.what-we-do[data-motion] .what-we-do-panel:first-child { background: transparent; }
-
 /* Service cards slide over the pinned story, so they must stay opaque. */
 .service-cards { background: var(--salt-white); }
 
@@ -1044,3 +1039,185 @@ main .service-cards .service-cards-title, main .home-projects .section-head h2, 
 /* The real header logo swaps in the moment the pieces land (no fade, so nothing disappears). */
 body:has(.home-brand-hero[data-dock]:not([data-docked])) .header .brand img { opacity: 0; }
 .home-brand-hero[data-docked] :is(.home-brand-scene, .home-brand-wordmark) { opacity: 0; }
+
+
+/* ---------- Header (KOOO-style): logo pill left; Register interest + Menu right; nav in a dropdown ---------- */
+.header,
+.header[data-home],
+.header[data-past-hero] { background: transparent; box-shadow: none; }
+.header-inner { position: relative; min-height: clamp(76px, 6.4vw, 104px); flex-wrap: nowrap; padding-block: clamp(10px, 1.2vw, 18px); }
+
+/* Logo sits in a soft frosted pill so it reads over photos and text alike. */
+.header .brand {
+  padding: clamp(8px, .7vw, 12px) clamp(12px, 1.1vw, 18px);
+  background: rgb(255 255 255 / 78%);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.header .brand img { width: clamp(62px, 5vw, 84px); }
+
+.header-actions { display: flex; align-items: stretch; gap: clamp(8px, .8vw, 14px); margin-left: auto; }
+.header .desktop-register,
+.header .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: clamp(46px, 3.6vw, 60px);
+  padding: 0 clamp(1rem, 1.6vw, 1.75rem);
+  border-radius: 0;
+  font-size: clamp(.95rem, 1.05vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.header .desktop-register {
+  background: rgb(255 255 255 / 85%);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.header .desktop-register:hover { background: var(--white); color: var(--blue); border-color: var(--blue); }
+.header .menu-toggle {
+  width: auto;
+  height: auto;
+  margin: 0;
+  flex-direction: row;
+  justify-content: center;
+  background: var(--deep-blue);
+  color: var(--white);
+  border: 1px solid var(--deep-blue);
+}
+.header .menu-toggle:hover { background: var(--blue); border-color: var(--blue); }
+/* Undo the old mobile rule that styled every span inside the toggle as a hamburger bar. */
+.header .menu-toggle .menu-toggle-label { width: auto; height: auto; background: none; }
+.header .menu-toggle .menu-toggle-icon { display: grid; gap: 6px; width: 26px; height: auto; background: none; }
+.header .menu-toggle .menu-toggle-icon span { display: block; width: 100%; height: 1.5px; background: currentColor; transition: transform .25s ease; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-icon span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+@media (max-width: 700px) {
+  .header .desktop-register { display: none; }
+  .header .menu-toggle-label { display: none; }
+  .header .menu-toggle { padding: 0 .9rem; }
+}
+
+/* ---------- Full-screen menu (header.tsx), KOOO-style ---------- */
+.header .brand, .header-actions { position: relative; z-index: 1; }
+.menu-overlay {
+  --menu-ease: cubic-bezier(.65, 0, .35, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--white);
+  background: var(--deep-blue);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path .7s var(--menu-ease), visibility 0s .7s;
+}
+.menu-overlay[data-open] { clip-path: inset(0); visibility: visible; transition: clip-path .7s var(--menu-ease), visibility 0s; }
+.menu-overlay-body {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 4rem;
+  padding-block: clamp(120px, 14vh, 170px) clamp(28px, 4vh, 44px);
+}
+
+/* Header controls restyle while the menu is open */
+.header[data-menu-open] .brand { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.header[data-menu-open] .brand img { filter: invert(1); opacity: 1 !important; /* show even before the hero logo has docked */ }
+.header[data-menu-open] .desktop-register { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 70%); }
+.header[data-menu-open] .desktop-register:hover { background: var(--white); color: var(--deep-blue); }
+.header[data-menu-open] .menu-toggle { background: var(--white); color: var(--deep-blue); border-color: var(--white); }
+
+/* Big primary words: rise in one after another on open */
+.menu-primary { align-self: center; display: flex; flex-direction: column; }
+.menu-primary-link {
+  display: block;
+  width: fit-content;
+  overflow: hidden;
+  padding-block: .04em;
+  font-size: clamp(2rem, 4.2vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-transform: none;
+}
+.menu-primary-link .roll {
+  display: inline-flex;
+  transform: translateY(110%);
+  transition: transform .6s var(--menu-ease), color .25s ease;
+}
+.menu-overlay[data-open] .menu-primary-link .roll {
+  transform: translateY(0);
+  transition-delay: calc(.25s + var(--i) * .07s), 0s;
+}
+.menu-primary-link[aria-current] .roll { color: #9fc0cf; }
+
+/* Hover: each letter rolls up to a fresh copy, slightly after the one before */
+.roll-char { display: inline-grid; overflow: hidden; }
+.roll-char > span { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.7, 0, .2, 1); transition-delay: calc(var(--l) * 22ms); }
+.roll-char > span + span { transform: translateY(105%); color: #9fc0cf; }
+.menu-primary-link:is(:hover, :focus-visible) .roll-char > span:first-child { transform: translateY(-105%); }
+.menu-primary-link:is(:hover, :focus-visible) .roll-char > span + span { transform: translateY(0); }
+/* Click: the word gives a quick press */
+.menu-primary-link:active .roll { transform: scale(.96); transition-duration: .12s; transition-delay: 0s; }
+
+/* Right column */
+.menu-secondary {
+  align-self: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .5s ease, transform .6s var(--menu-ease);
+}
+.menu-overlay[data-open] .menu-secondary { opacity: 1; transform: none; transition-delay: calc(.3s + var(--i) * .07s); }
+.menu-eyebrow { margin-bottom: 1.1rem; color: rgb(255 255 255 / 70%); font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; }
+.menu-secondary nav { display: flex; flex-direction: column; gap: .55rem; }
+.menu-secondary-link,
+.menu-tertiary a { position: relative; width: fit-content; color: rgb(255 255 255 / 82%); text-transform: none; transition: color .25s ease, transform .3s var(--menu-ease); }
+.menu-secondary-link { font-size: clamp(1rem, 1.25vw, 1.25rem); }
+/* Hover: underline draws in from the left and the word nudges right; click presses it */
+.menu-secondary-link::after,
+.menu-tertiary a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.12em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--menu-ease); }
+.menu-secondary-link:is(:hover, :focus-visible),
+.menu-tertiary a:is(:hover, :focus-visible) { color: var(--white); transform: translateX(6px); }
+.menu-secondary-link:is(:hover, :focus-visible)::after,
+.menu-tertiary a:is(:hover, :focus-visible)::after,
+.menu-secondary-link[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+.menu-secondary-link:active,
+.menu-tertiary a:active { transform: translateX(6px) scale(.95); transition-duration: .1s; }
+.menu-tertiary { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid rgb(255 255 255 / 18%); }
+.menu-tertiary a { font-size: .9rem; color: rgb(255 255 255 / 65%); }
+
+.menu-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: 3rem;
+  color: rgb(255 255 255 / 60%);
+  font-size: .9rem;
+  text-transform: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.menu-overlay[data-open] .menu-footer { opacity: 1; transition-delay: .6s; }
+
+/* Docked hero pieces step aside while the menu is open */
+body:has(.header[data-menu-open]) .home-brand-hero[data-dock] :is(.home-brand-scene, .home-brand-wordmark) { opacity: 0; }
+
+@media (max-width: 820px) {
+  .menu-overlay-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 2.5rem; padding-top: 110px; }
+  .menu-primary, .menu-secondary { align-self: start; }
+  .menu-primary-link { font-size: clamp(1.9rem, 9vw, 2.7rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay, .menu-overlay[data-open] { transition: visibility 0s; clip-path: none; }
+  .menu-primary-link .roll, .menu-secondary, .menu-footer, .roll-char > span { transition: none !important; transform: none; opacity: 1; }
+  .roll-char > span + span { display: none; }
+}

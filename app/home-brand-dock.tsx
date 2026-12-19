@@ -5,9 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 /**
- * Scrolling through the hero flies the big BH mark and the BLUE HERON wordmark up into the
- * header's logo slot: the mark lands where the logo's symbol sits, the wordmark closes its gap
- * and lands where the logo's name sits, then the real header logo swaps in on landing. From
+ * Scrolling through the hero flies the BH mark and the BLUE HERON wordmark up into the header's
+ * logo slot (mark onto the logo's symbol, wordmark onto its name), then the real logo swaps in. From
  * there the logo is the normal nav logo (links home, hides/shows with the header).
  *
  * Both pieces are made `position: fixed` (via [data-dock] on the hero) so they can leave the

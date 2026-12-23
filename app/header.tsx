@@ -32,6 +32,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
   const header = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const home = pathname === "/";
+  const overlayHero = home || pathname === "/about";
 
   useEffect(() => {
     const element = header.current;
@@ -94,7 +95,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
   const isActive = (href: string) => href === "/" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
   const close = () => setOpen(false);
 
-  return <header ref={header} className="header" data-home={home || undefined} data-menu-open={open || undefined}><div className="wrap header-inner">
+  return <header ref={header} className="header" data-home={home || undefined} data-overlay-hero={overlayHero || undefined} data-menu-open={open || undefined}><div className="wrap header-inner">
     <Link href="/" className="brand" aria-label="Blue Heron Developments home" onClick={() => setOpen(false)}><Image src="/blue-heron-logo-stacked-black.svg" width={428} height={416} alt="Blue Heron Developments" unoptimized preload /></Link>
     <div className="header-actions">
       <Link href={register} className="button desktop-register" onClick={close}>Register interest</Link>

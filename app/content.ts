@@ -3,7 +3,7 @@ export const navigation = [
   ["Projects", "/projects"], ["Careers", "/careers"], ["Blog", "/blog"], ["Contact", "/contact"],
 ];
 
-export const tagline = "AUSTRALIA ISN’T JUST WHERE WE LIVE, IT’S WHO WE ARE!";
+export const tagline = "Australia isn’t just where we live. It’s who we are.";
 export const promiseLines = ["WE DON’T JUST BUILD WHERE YOU LIVE", "WE BUILD HOW YOU LIVE"] as const;
 export const promise = promiseLines.join(". ");
 export const register = "/register-interest";

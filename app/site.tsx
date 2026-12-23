@@ -22,8 +22,12 @@ export function Arrow({ href, children }: { href: string; children: ReactNode })
   return <Link href={href} className="arrow">{children} →</Link>;
 }
 
-export function Intro({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
-  return <Section className="intro"><div className="eyebrow">{label}</div><h1>{title}</h1>{children}</Section>;
+export function PageHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return <hgroup className="page-heading"><h1>{title}</h1><p>{subtitle}</p></hgroup>;
+}
+
+export function Intro({ title, subtitle, children }: { title: string; subtitle: string; children?: ReactNode }) {
+  return <Section className="intro"><PageHeading title={title} subtitle={subtitle} />{children}</Section>;
 }
 
 export function TextCards({ items, count = 4 }: { items: string[][]; count?: number }) {

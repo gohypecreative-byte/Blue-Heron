@@ -90,7 +90,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: inset 0 -1px var(--line);
   transition: transform .28s ease;
 }
-.header[data-home] { position: fixed; }
+.header[data-overlay-hero] { position: fixed; }
 .header[data-home]:not([data-past-hero]):not([data-menu-open]) {
   background: transparent;
   box-shadow: none;
@@ -1014,7 +1014,22 @@ main .home-projects .section-head h2, main .home-tour .home-tour-copy h2, .what-
 h1, h2 { font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1.15; }
 h3 { font-size: clamp(1rem, 1.2vw, 1.15rem); }
 .eyebrow { text-transform: uppercase; letter-spacing: .02em; font-size: .72rem; font-weight: 500; }
-main .home-story .home-story-copy h1 { font-size: clamp(1.5rem, 2.4vw, 2.3rem); line-height: 1.1; }
+:root { --story-title-size: clamp(1.5rem, 2.4vw, 2.3rem); }
+main .home-story .home-story-copy h1 { font-size: var(--story-title-size); line-height: 1.1; }
+.page-heading { margin-bottom: clamp(12px, 1.4vw, 20px); }
+.page-heading h1 {
+  max-width: none;
+  margin: 0 0 .35em;
+  font-size: var(--story-title-size);
+  line-height: 1.1;
+}
+.page-heading p {
+  max-width: 48ch;
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  text-wrap: pretty;
+}
 main .home-story .lead { font-size: clamp(.9rem, 1vw, 1rem); color: #3a4650; max-width: 44ch; }
 main .service-cards .service-cards-title, main .home-projects .section-head h2, main .home-tour .home-tour-copy h2 { font-size: clamp(1.3rem, 2vw, 1.9rem); }
 .service-cards-lead, .what-we-do-caption p { font-size: clamp(.88rem, .95vw, .98rem); }

@@ -3,6 +3,8 @@ import { articles, careers, navigation, promise, register, roles, serviceAnchor,
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
 import { Arrow, Button, Intro, PageHeading, Photo, Section, TextCards } from "./site";
+import { ServicesSteps } from "./services/services-steps";
+import { ServicesCta } from "./services/services-cta";
 
 function WalkthroughCTA({ title = "Be first to see what’s next", copy = "Register once and we’ll invite you to digital or in-person walkthroughs before each public release." }) {
   return <Section tone="blue" className="cta"><div><h2>{title}</h2><p>{copy}</p></div><Button href={register} style="light">Register your interest</Button></Section>;
@@ -16,10 +18,35 @@ export function Services() {
     ["Commercial tenants", "Pre-commitment and fit-out for upcoming commercial space.", "Enquire", "/contact"],
   ];
   return <>
-    <Intro title="Services" subtitle="From site to settlement, under one roof"><p className="lead">{servicesIntroduction}</p></Intro>
-    <Section tone="muted"><div className="grid cols-3">{services.map(([title, copy, ...list], index) => <article className="panel service-detail" id={serviceAnchor(title)} key={title}><div className="eyebrow">0{index + 1}</div><h3>{title}</h3><p>{copy}</p><ul>{list.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div></Section>
-    <Section><div className="split top"><div><h2>Who we work with</h2><p>Every engagement starts with a conversation and a clear, written scope.</p></div><div className="grid cols-2">{audiences.map(([title, copy, action, href]) => <article className="line-card" key={title}><h3>{title}</h3><p>{copy}</p><Arrow href={href}>{action}</Arrow></article>)}</div></div></Section>
-    <Section tone="blue" className="cta"><h2>{promise}</h2><Button href="/contact" style="light">Discuss your project</Button></Section>
+    <section className="services-hero-banner" aria-label="Services hero banner">
+      <Photo name="banner-residential" alt="Contemporary architectural residence developed by Blue Heron" className="services-hero-img" sizes="100vw" />
+    </section>
+    <ServicesSteps />
+    <Section className="who-work-section">
+      <div className="who-work-split">
+        <div className="who-work-sticky">
+          <h2>Who we work with</h2>
+          <p className="who-work-accent">Personal, direct, and collaborative</p>
+          <p className="who-work-lead">Every engagement starts with a conversation and a clear, written scope.</p>
+          <div className="who-work-cta">
+            <Button href="/contact">Discuss your project</Button>
+          </div>
+        </div>
+        <div className="who-work-cards">
+          {audiences.map(([title, copy, action, href], index) => (
+            <article className="who-work-stack-card" key={title}>
+              <span className="who-work-badge">0{index + 1}</span>
+              <div className="who-work-stack-body">
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <Arrow href={href}>{action}</Arrow>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </Section>
+    <ServicesCta />
   </>;
 }
 

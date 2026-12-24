@@ -136,3 +136,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.story {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}

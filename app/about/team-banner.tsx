@@ -13,7 +13,6 @@ const slideDuration = 6000;
 
 export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
   const banner = useRef<HTMLElement>(null);
-  const pointerInside = useRef(false);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -29,7 +28,7 @@ export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
     observer.observe(element);
 
     const timer = window.setInterval(() => {
-      if (!visible || pointerInside.current || document.hidden || reducedMotion.matches) return;
+      if (!visible || document.hidden || reducedMotion.matches) return;
       setActive((index) => (index + 1) % slides.length);
     }, slideDuration);
 
@@ -45,8 +44,6 @@ export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
       className={styles.banner}
       aria-label="Illustrative team imagery"
       aria-roledescription="carousel"
-      onPointerEnter={(event) => { pointerInside.current = event.pointerType === "mouse"; }}
-      onPointerLeave={() => { pointerInside.current = false; }}
     >
       <div className={styles.slides} aria-live={playing ? "off" : "polite"}>
         {slides.map(({ src, alt }, index) => (

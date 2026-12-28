@@ -3,6 +3,7 @@ import { articles, careers, navigation, promise, register, roles, serviceAnchor,
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
 import { SelectionJourney } from "./interiors/selection-journey";
+import { HomeInteriors } from "./home-interiors";
 import { Arrow, Button, Intro, PageHeading, Photo, Section, TextCards } from "./site";
 import { ServicesSteps } from "./services/services-steps";
 import { ServicesCta } from "./services/services-cta";
@@ -73,10 +74,21 @@ export function Interiors() {
       <SchemeExplorer />
     </Section>
     <Section>
-      <h2>Your selections journey</h2>
+      <h2 className="selection-journey-heading">Your selections journey</h2>
       <SelectionJourney />
-      <div className="grid cols-4 inclusions">{inclusions.map(([title, copy]) => <article className="panel muted" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
     </Section>
+    <HomeInteriors
+      eyebrow=""
+      headingTop="Thoughtful finishes,"
+      headingAccent="included as standard"
+      showButton={false}
+      items={[
+        { title: "Kitchens", image: "anavrin-gallery-kitchen", alt: "Stone kitchen island with timber cabinetry", description: "Benchtop, appliance and joinery inclusions." },
+        { title: "Bathrooms", image: "service-interiors", alt: "Stone bathroom vanity and tapware", description: "Tiles, in-wall cisterns, tapware inclusions." },
+        { title: "Flooring & joinery", image: "living", alt: "Built-in timber joinery and flooring", description: "Flooring and robe inclusions." },
+        { title: "Lighting & outdoor", image: "banner-home-interiors", alt: "Architectural lighting and outdoor kitchen", description: "Lighting, BBQ and outdoor kitchen inclusions." },
+      ]}
+    />
   </>;
 }
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, useState } from "react";
 import gsap from "gsap";
@@ -45,7 +45,28 @@ const pad = (value: number) => String(value).padStart(2, "0");
  * Image and copy swaps are CSS transitions keyed off the active index, so
  * they finish cleanly even when the scroll stops between steps.
  */
-export function HomeInteriors() {
+type InteriorItem = {
+  title: string;
+  image: string;
+  alt: string;
+  description: string;
+};
+
+type HomeInteriorsProps = {
+  eyebrow?: string;
+  headingTop?: string;
+  headingAccent?: string;
+  showButton?: boolean;
+  items?: InteriorItem[];
+};
+
+export function HomeInteriors({
+  eyebrow = "Interiors",
+  headingTop = "Finished with the same care",
+  headingAccent = "as the structure.",
+  showButton = true,
+  items = interiors,
+}: HomeInteriorsProps = {}) {
   const section = useRef<HTMLElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
@@ -126,15 +147,15 @@ export function HomeInteriors() {
     <div className="interiors-stage">
       <div className="interiors-panel">
         <div className="interiors-heading">
-          <p className="eyebrow">Interiors</p>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 id="home-interiors-title" className="interiors-title">
-            <span>Finished with the same care</span> <span className="accent">as the structure.</span>
+            <span>{headingTop}</span> <span className="accent">{headingAccent}</span>
           </h2>
         </div>
 
         <div className="interiors-detail">
           <div className="interiors-items" aria-live="polite">
-            {interiors.map(({ title, description }, index) => (
+            {items.map(({ title, description }, index) => (
               <article className="interiors-item" key={title} data-active={index === active || undefined} aria-hidden={index !== active || undefined}>
                 <h3>{title}</h3>
                 <p>{description}</p>
@@ -144,7 +165,7 @@ export function HomeInteriors() {
         </div>
 
         <ul className="interiors-index" aria-label="Interior categories">
-          {interiors.map(({ title }, index) => (
+          {items.map(({ title }, index) => (
             <li key={title}>
               <button type="button" aria-current={index === active || undefined} onClick={() => show(index)}>
                 <span className="interiors-index-no">{pad(index + 1)}</span>{title}
@@ -153,11 +174,11 @@ export function HomeInteriors() {
           ))}
         </ul>
 
-        <Button href="/interiors">Explore interiors</Button>
+        {showButton && <Button href="/interiors">Explore interiors</Button>}
       </div>
 
       <div className="interiors-media">
-        {interiors.map(({ title, image, alt }, index) => (
+        {items.map(({ title, image, alt }, index) => (
           <div className="interiors-layer" key={title} data-shown={index <= active || undefined} aria-hidden={index !== active || undefined}>
             <Photo name={image} alt={alt} sizes="(max-width: 900px) and (orientation: portrait) 100vw, 34vw" />
           </div>
@@ -165,7 +186,7 @@ export function HomeInteriors() {
       </div>
 
       <div className="interiors-strips" aria-hidden="true">
-        {interiors.slice(0, 3).map(({ title, image }) => (
+        {items.slice(0, 3).map(({ title, image }) => (
           <div className="interiors-strip" key={title}><Photo name={image} sizes="34vw" /></div>
         ))}
       </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { articles, careers, navigation, promise, register, roles, serviceAnchor, services, servicesIntroduction } from "./content";
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
+import { SelectionJourney } from "./interiors/selection-journey";
 import { Arrow, Button, Intro, PageHeading, Photo, Section, TextCards } from "./site";
 import { ServicesSteps } from "./services/services-steps";
 import { ServicesCta } from "./services/services-cta";
@@ -18,7 +19,7 @@ export function Services() {
     ["Commercial tenants", "Pre-commitment and fit-out for upcoming commercial space.", "Enquire", "/contact"],
   ];
   return <>
-    <section className="services-hero-banner" aria-label="Services hero banner">
+    <section className="services-hero-banner" data-full-bleed-hero aria-label="Services hero banner">
       <Photo name="banner-residential" alt="Contemporary architectural residence developed by Blue Heron" className="services-hero-img" sizes="100vw" />
     </section>
     <ServicesSteps />
@@ -51,20 +52,31 @@ export function Services() {
 }
 
 export function Interiors() {
-  const selection = [
-    ["1. Choose a scheme", "Start from Harbour, Sandstone or Tableland."],
-    ["2. Selections meeting", "Walk through samples with our team, in person or online."],
-    ["3. Personalise", "Upgrade benchtops, tapware, flooring or lighting."],
-    ["4. Sign off", "One clear schedule, locked in before construction."],
-  ];
   const inclusions = [
     ["Kitchens", "[Benchtop, appliance and joinery inclusions]"], ["Bathrooms", "[Tiles, in-wall cisterns, tapware inclusions]"],
     ["Flooring & joinery", "[Flooring and robe inclusions]"], ["Lighting & outdoor", "[Lighting, BBQ and outdoor kitchen inclusions]"],
   ];
   return <>
-    <Section className="hero interiors-hero"><div className="split"><div><PageHeading title="Interiors" subtitle="Considered inside and out" /><p className="lead">Interiors are planned alongside the architecture, not after it. Light, storage, materials and flow are resolved early, so every Blue Heron home feels finished on the day you move in.</p><Button href={register}>See it on a walkthrough</Button></div><Photo name="banner-interiors-page" alt="White stone kitchen and dining area with pale oak joinery" className="warm" eager quality={90} /></div></Section>
-    <Section tone="muted"><h2>Three schemes, rooted in place</h2><p>Each scheme draws on an Australian landscape. Choose one as-is, or use it as a starting point.</p><SchemeExplorer /></Section>
-    <Section><h2>Your selections journey</h2><TextCards items={selection} /><div className="grid cols-4 inclusions">{inclusions.map(([title, copy]) => <article className="panel muted" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></Section>
+    <section className="interiors-hero" data-full-bleed-hero>
+      <Photo name="banner-interiors-page" alt="White stone kitchen and dining area with pale oak joinery" eager sizes="100vw" quality={90} />
+      <div className="wrap">
+        <PageHeading title="Interiors" subtitle="Considered inside and out" />
+        <p className="lead">Interiors are planned alongside the architecture, not after it. Light, storage, materials and flow are resolved early, so every Blue Heron home feels finished on the day you move in.</p>
+        <Button href={register}>See it on a walkthrough</Button>
+      </div>
+    </section>
+    <Section className="interior-schemes">
+      <header className="interior-schemes-intro">
+        <h2>Three schemes, rooted in place</h2>
+        <p>Each scheme draws on an Australian landscape. Choose one as-is, or use it as a starting point.</p>
+      </header>
+      <SchemeExplorer />
+    </Section>
+    <Section>
+      <h2>Your selections journey</h2>
+      <SelectionJourney />
+      <div className="grid cols-4 inclusions">{inclusions.map(([title, copy]) => <article className="panel muted" key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
+    </Section>
   </>;
 }
 

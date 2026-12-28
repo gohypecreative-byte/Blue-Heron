@@ -107,19 +107,84 @@ export function ArticleCards({ home = false }: { home?: boolean }) {
   </>;
 }
 
-const schemes = [
-  { name: "Harbour", colours: [["Salt white", "var(--salt-white)"], ["Harbour mist", "var(--rim)"], ["Heron blue", "var(--heron-blue)"], ["Pale oak", "var(--pale-oak)"], ["Deep slate", "var(--deep-slate)"]] },
-  { name: "Sandstone", colours: [] },
-  { name: "Tableland", colours: [] },
+const harbourFinishes = [
+  { name: "Salt white", colour: "var(--salt-white)", image: "harbour-salt-white" },
+  { name: "Harbour mist", colour: "var(--rim)", image: "harbour-mist" },
+  { name: "Heron blue", colour: "var(--heron-blue)", image: "harbour-heron-blue" },
+  { name: "Pale oak", colour: "var(--pale-oak)", image: "harbour-pale-oak" },
+  { name: "Deep slate", colour: "var(--deep-slate)", image: "harbour-deep-slate" },
+];
+
+const interiorSchemes = [
+  {
+    name: "Harbour",
+    description: "Inspired by Sydney’s waterways, Harbour pairs soft whites and misty blues with pale timber.",
+    materials: "Pale oak, honed white stone, brushed nickel, linen.",
+    defaultImage: "harbour-salt-white",
+    palette: harbourFinishes,
+  },
+  {
+    name: "Sandstone",
+    description: "Inspired by Sydney’s sandstone escarpments, this warm scheme brings together sandy neutrals, honey-toned timber and soft brass.",
+    materials: "Honed sand-toned stone, honey oak veneer, brushed brass and oatmeal linen.",
+    defaultImage: "sandstone-kitchen",
+    palette: [
+      { name: "Chalk", colour: "#f1ebe0", image: "sandstone-chalk" },
+      { name: "Dune", colour: "#dcc7aa", image: "sandstone-dune" },
+      { name: "Sandstone", colour: "#b99a75", image: "sandstone-sandstone" },
+      { name: "Honey oak", colour: "#a97a4d", image: "sandstone-kitchen" },
+      { name: "Soft brass", colour: "#8b704e", image: "sandstone-soft-brass" },
+    ],
+  },
+  {
+    name: "Tableland",
+    description: "Drawing on the Central Tablelands, this scheme combines muted olive and warm grey with smoked timber and darker metal accents.",
+    materials: "Muted olive cabinetry, smoked oak, honed grey stone, glazed ceramic and aged bronze.",
+    defaultImage: "tableland-kitchen",
+    palette: [
+      { name: "Oat", colour: "#e5dbca", image: "tableland-oat" },
+      { name: "Warm grey", colour: "#a39a89", image: "tableland-warm-grey" },
+      { name: "Muted olive", colour: "#777761", image: "tableland-kitchen" },
+      { name: "Smoked oak", colour: "#6e5140", image: "tableland-smoked-oak" },
+      { name: "Aged bronze", colour: "#50443a", image: "tableland-aged-bronze" },
+    ],
+  },
 ];
 
 export function SchemeExplorer() {
   const [active, setActive] = useState("Harbour");
-  const scheme = schemes.find(({ name }) => name === active)!;
+  const [selectedImages, setSelectedImages] = useState<Record<string, string>>({});
+  const scheme = interiorSchemes.find(({ name }) => name === active) ?? interiorSchemes[0];
+  const selectedImage = selectedImages[scheme.name] ?? scheme.defaultImage;
+  const finish = scheme.palette.find(({ image }) => image === selectedImage) ?? scheme.palette[0];
   return <>
-    <Filters labels={schemes.map(({ name }) => name)} active={active} onChange={setActive} name="Interior schemes" />
-    <article className="scheme panel split"><Photo name={scheme.name.toLowerCase()} alt={scheme.name + " interior scheme illustration"} /><div><h3>{scheme.name}</h3>
-      {scheme.name === "Harbour" && <><p>Light and airy, inspired by Sydney’s waterways. Soft whites, misty blues and pale timber.</p><div className="swatches">{scheme.colours.map(([name, color]) => <div key={name}><span style={{ backgroundColor: color }} />{name}</div>)}</div><p><strong>Materials:</strong> Pale oak, honed white stone, brushed nickel, linen.</p></>}
-    </div></article>
+    <Filters labels={interiorSchemes.map(({ name }) => name)} active={active} onChange={setActive} name="Interior schemes" />
+    <article className="scheme">
+      <Photo
+        name={finish.image}
+        alt={`${scheme.name} kitchen with ${finish.name.toLowerCase()} cabinetry`}
+        sizes="(max-width: 820px) 89vw, (max-width: 1620px) 49vw, 800px"
+        quality={90}
+      />
+      <div className="scheme-details" aria-live="polite">
+        <h3>{scheme.name}</h3>
+        <p>{scheme.description}</p>
+        <ul className="swatches" aria-label="Select a cabinet finish">
+          {scheme.palette.map(({ name, colour, image }) => (
+            <li key={name}>
+              <button
+                type="button"
+                aria-pressed={image === finish.image}
+                onClick={() => setSelectedImages((previous) => ({ ...previous, [scheme.name]: image }))}
+              >
+                <span style={{ backgroundColor: colour }} />
+                {name}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="scheme-materials"><strong>{scheme.name === "Harbour" ? "Materials" : "Suggested materials"}</strong> {scheme.materials}</p>
+      </div>
+    </article>
   </>;
 }

@@ -8,7 +8,12 @@
     ["Your name", "text", "name"], ["Mobile", "tel", "tel"], ["Email", "email", "email"],
   ],
   careers: [["Full name", "text", "name"], ["Email", "email", "email"], ["Area of interest", "select"], ["Resume", "file"], ["A few words about you", "textarea"]],
-  contact: [["I’m enquiring about", "select"], ["Full name", "text", "name"], ["Mobile", "tel", "tel"], ["Email", "email", "email"], ["Message", "textarea"]],
+  contact: [
+    ["Full name", "text", "name"], ["Mobile", "tel", "tel"],
+    ["Email", "email", "email"], ["Suburb or postcode (optional)", "text", "off", "optional"],
+    ["I’m enquiring about", "select"], ["Preferred timing (optional)", "select", "", "optional"],
+    ["Message", "textarea"], ["Photo or plan (optional)", "file", "", "optional"],
+  ],
   journal: [["Email address", "email", "email"]],
 } satisfies Record<string, readonly string[][]>;
 

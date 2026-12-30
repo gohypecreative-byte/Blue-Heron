@@ -15,8 +15,11 @@ export async function POST(request: Request) {
   for (const [label, type, , optional] of formFields[kind as FormKind]) {
     const value = data.get(label);
     if (type === "file") {
-      if (!(value instanceof File) || !value.size || value.size > 5_000_000 || !/\.(pdf|docx?)$/i.test(value.name)) {
-        return fail("Please attach your CV as a PDF or Word document no larger than 5 MB.");
+      if (optional && (value === null || (value instanceof File && !value.name && !value.size))) continue;
+      const isContact = kind === "contact";
+      const fileExtensions = isContact ? /\.(pdf|jpe?g|png|webp)$/i : /\.(pdf|docx?)$/i;
+      if (!(value instanceof File) || !value.size || value.size > 5_000_000 || !fileExtensions.test(value.name)) {
+        return fail(isContact ? "Please attach a PDF, JPEG, PNG or WebP file no larger than 5 MB." : "Please attach your CV as a PDF or Word document no larger than 5 MB.");
       }
       record[label] = { name: value.name, content: Buffer.from(await value.arrayBuffer()).toString("base64") };
       continue;

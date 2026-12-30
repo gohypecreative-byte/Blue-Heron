@@ -15,7 +15,7 @@ const projectFilters = ["All", "Current", "Upcoming", "Completed"];
 const homeProjectFilters = projectFilters.slice(1);
 const homeProjectImageSizes = "(max-width: 600px) 89vw, (max-width: 900px) 44vw, (max-width: 1200px) 29vw, (max-width: 1620px) 22vw, 350px";
 const portfolioImageSizes = "(max-width: 440px) 89vw, (max-width: 700px) 44vw, (max-width: 1620px) 29vw, 465px";
-const homeArticleImageSizes = "(max-width: 440px) 89vw, (max-width: 700px) 44vw, (max-width: 1620px) 22vw, 350px";
+const articleImageSizes = "(max-width: 440px) 89vw, (max-width: 700px) 44vw, (max-width: 1620px) 22vw, 350px";
 const homeProjectImages: Partial<Record<string, string>> = {
   anavrin: "home-project-anavrin",
   cadmore: "home-project-cadmore",
@@ -107,12 +107,15 @@ export function ProjectExplorer({ home = false }: { home?: boolean }) {
 export function ArticleCards({ home = false }: { home?: boolean }) {
   const filters = ["All", "Buying", "Planning & approvals", "Building", "Regional NSW", "Interiors", "Landowners"];
   const [active, setActive] = useState("All");
-  const displayed = home ? [articles[0], articles[1], articles[4], { ...articles[5], image: "sandstone" }] : articles.slice(1).filter((article) => active === "All" || article.category === active);
+  const displayed = home ? [articles[0], articles[1], articles[4], { ...articles[5], image: "sandstone" }] : articles.filter((article) => active === "All" || article.category === active);
   return <>
     {!home && <Filters labels={filters} active={active} onChange={setActive} name="Article categories" />}
-    <div className={`grid ${home ? "cols-4" : "cols-3"} article-grid`}>{displayed.map((article) => <article key={article.slug}>
-      <Link href={"/blog/" + article.slug}><Photo name={article.image} sizes={home ? homeArticleImageSizes : portfolioImageSizes} className={article.image ? "" : "warm"} /><div className="eyebrow">{article.category}</div><h3>{home && article === articles[0] ? article.title.replace(" for buyers", "") : article.title}</h3></Link>
-      {!home && <p>{article.summary}</p>}
+    <div className="grid cols-4 article-grid">{displayed.map((article) => <article key={article.slug}>
+      <Link href={"/blog/" + article.slug}>
+        <Photo name={article.image} sizes={articleImageSizes} />
+        <div className="eyebrow">{article.category}</div>
+        <h3>{home && article === articles[0] ? article.title.replace(" for buyers", "") : article.title}</h3>
+      </Link>
     </article>)}</div>
   </>;
 }

@@ -23,11 +23,11 @@ export const projects = [
 export const articles = [
   { slug: "terraces-in-the-hills", category: "Planning & approvals", title: "Terraces in The Hills: what the NSW low and mid-rise reforms mean for buyers", summary: "How new housing provisions are opening up terrace homes on blocks that once held a single house.", image: "journal-card-terraces", banner: "banner-article-terraces" },
   { slug: "buying-off-the-plan", category: "Buying", title: "Buying off the plan: what to look for in a walkthrough", summary: "Questions to ask, documents to request and details that are easy to miss.", image: "journal-card-buying", banner: "banner-article-buying" },
-  { slug: "da-or-cdc", category: "Planning & approvals", title: "DA or CDC? Choosing the right approval pathway", summary: "When complying development saves months, and when a DA is the better route." },
-  { slug: "double-brick-or-hebel", category: "Building", title: "Double brick or Hebel? How we choose party walls", summary: "Acoustics, fire rating and buildability in terrace homes." },
+  { slug: "da-or-cdc", category: "Planning & approvals", title: "DA or CDC? Choosing the right approval pathway", summary: "When complying development saves months, and when a DA is the better route.", image: "banner-project-portfolio" },
+  { slug: "double-brick-or-hebel", category: "Building", title: "Double brick or Hebel? How we choose party walls", summary: "Acoustics, fire rating and buildability in terrace homes.", image: "banner-residential" },
   { slug: "building-in-bathurst", category: "Regional NSW", title: "Why we’re building in Bathurst", summary: "Lifestyle, value and growth on the Central Tablelands.", image: "journal-card-bathurst", banner: "banner-article-bathurst" },
-  { slug: "interior-schemes", category: "Interiors", title: "Harbour, Sandstone, Tableland: designing schemes rooted in place", summary: "How Australian landscapes shape our interior palettes." },
-  { slug: "put-and-call-options", category: "Landowners", title: "Put and call options explained for landowners", summary: "How an option works, and why it can let you stay until approval." },
+  { slug: "interior-schemes", category: "Interiors", title: "Harbour, Sandstone, Tableland: designing schemes rooted in place", summary: "How Australian landscapes shape our interior palettes.", image: "tableland-kitchen" },
+  { slug: "put-and-call-options", category: "Landowners", title: "Put and call options explained for landowners", summary: "How an option works, and why it can let you stay until approval.", image: "home-project-enquiries" },
 ];
 
 export const homeServices = [

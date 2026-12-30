@@ -66,8 +66,17 @@
   }
 }
 
+.banner[data-full-bleed-hero] .slide {
+  transition-duration: 1.4s;
+}
+
+.banner[data-full-bleed-hero] .slide img {
+  object-fit: cover;
+  object-position: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .slide {
+  .slide, .banner[data-full-bleed-hero] .slide {
     transition: none;
   }
 

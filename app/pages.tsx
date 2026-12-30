@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articles, careers, navigation, promise, register, serviceAnchor, services, servicesIntroduction } from "./content";
+import { careers, navigation, promise, register, serviceAnchor, services, servicesIntroduction } from "./content";
 import { CareerVacancies } from "./careers/vacancies";
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
@@ -153,7 +153,7 @@ export function Sell() {
 
 export function Careers() {
   return <>
-    <section className="services-hero-banner" aria-label="Careers hero banner">
+    <section className="services-hero-banner" data-full-bleed-hero aria-label="Careers hero banner">
       <Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" className="services-hero-img" eager quality={90} sizes="100vw" />
     </section>
     <Intro title="Careers" subtitle="Build something you’re proud to drive past">
@@ -184,13 +184,16 @@ export function Careers() {
 }
 
 export function Contact() {
-  return <Section tone="muted" className="hero"><div className="split top form-split"><div><PageHeading title="Contact us" subtitle="Let’s start a conversation" /><p className="lead">Buying, selling land, partnering or joining the team, we’ll put you straight through to the right person.</p>
-    <dl className="contact-details">{[["Call", "[Phone]"], ["Email", "[Email]@blueheron.com.au"], ["Office", "[Office address], NSW"], ["Hours", "Mon to Fri [9 am to 5 pm] · Sat by appointment"]].map(([label, value]) => <div key={label}><dt className="eyebrow">{label}</dt><dd>{value}</dd></div>)}</dl><div className="map">[Map]</div>
-  </div><div className="panel"><EnquiryForm kind="contact" /></div></div></Section>;
+  return <Section id="contact-enquiry" className="contact-enquiry">
+    <div className="contact-enquiry-card">
+      <p className="eyebrow">Contact us</p>
+      <h1>Tell us about your plans</h1>
+      <EnquiryForm kind="contact" />
+    </div>
+  </Section>;
 }
 
 export function Journal() {
-  const featured = articles[0];
   const journalSlides = [
     { src: "/images/banner-residential.webp", alt: "Contemporary architectural residence" },
     { src: "/images/banner-commercial.webp", alt: "Contemporary commercial architecture" },
@@ -198,12 +201,18 @@ export function Journal() {
     { src: "/images/why-heron-2.webp", alt: "Minimalist travertine and oak interior" },
   ];
   return <>
-    <div className="journal-hero-banner">
+    <div className="journal-hero-banner" data-full-bleed-hero>
       <TeamBanner slides={journalSlides} />
     </div>
-    <Section className="intro journal"><PageHeading title="The journal" subtitle="Insights on building, buying and belonging" /><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name="banner-journal" alt="Illustrative Sydney street lined with brick terraces" eager quality={90} /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[Date] · 6 min read</p></div></div></Section>
     <Section tone="muted"><ArticleCards /></Section>
-    <Section tone="blue" className="cta"><div><h2>Get the journal in your inbox</h2><p>New articles and early project news, once a month.</p></div><EnquiryForm kind="journal" /></Section>
+    <Section tone="blue" className="journal-signup">
+      <div className="journal-signup-content">
+        <h2>Get the journal in your inbox</h2>
+        <p>New articles and early project news, once a month.</p>
+        <EnquiryForm kind="journal" />
+      </div>
+      <Photo name="why-heron-2" className="journal-signup-photo" sizes="(max-width: 760px) 90vw, 46vw" />
+    </Section>
   </>;
 }
 

@@ -12,6 +12,7 @@ const options: Record<string, string[]> = {
   "I am": ["Buying a home to live in", "Buying as an investor"],
   "Area of interest": roles,
   "I’m enquiring about": ["Buying a home", "Selling land", "Partnering", "Careers"],
+  "Preferred timing (optional)": ["As soon as possible", "Within 3 months", "Within 6 months", "Just exploring"],
 };
 
 function WalkthroughForm() {
@@ -55,9 +56,9 @@ function Fields({ kind, selectedProject }: { kind: FormKind; selectedProject?: s
     {kind === "walkthrough" && <fieldset className="full method"><legend>How would you like to walk through?</legend><div className="grid cols-2">
       {walkthroughs.map((item, index) => <label key={item}><input type="radio" name="Walkthrough" value={item} checked={method === item} onChange={() => setMethod(item)} /><span><strong>{item}</strong><small>{index === 0 ? "Live guided video tour with plans and finishes. Join from anywhere." : "Private site or display visit with our development team."}</small></span></label>)}
     </div></fieldset>}
-    {formFields[kind].map(([label, type, autoComplete, optional]) => <label key={label} className={type === "textarea" || type === "file" || ["Site address", "I’m enquiring about"].includes(label) || kind === "contact" && label === "Email" ? "full" : undefined}>
-      {type === "file" ? "CV" : label}
-      {type === "select" ? <select name={label} required defaultValue={label === "Project" ? selectedProject ?? "" : ""}><option value="" disabled>—</option>{options[label].map((option) => <option key={option}>{option}</option>)}</select> : type === "textarea" ? <textarea name={label} rows={4} required={!optional} maxLength={5000} /> : <input name={label} type={type} autoComplete={autoComplete} required={!optional} maxLength={type === "file" ? undefined : 500} accept={type === "file" ? ".pdf,.doc,.docx" : undefined} />}
+    {formFields[kind].map(([label, type, autoComplete, optional]) => <label key={label} className={type === "textarea" || type === "file" || label === "Site address" ? "full" : undefined}>
+      {label === "Resume" ? "CV" : label}
+      {type === "select" ? <select name={label} required={!optional} defaultValue={label === "Project" ? selectedProject ?? "" : ""}><option value="" disabled={!optional}>{kind === "contact" ? "Choose one" : "—"}</option>{options[label].map((option) => <option key={option}>{option}</option>)}</select> : type === "textarea" ? <textarea name={label} rows={4} required={!optional} maxLength={5000} /> : <input name={label} type={type} autoComplete={autoComplete} required={!optional} maxLength={type === "file" ? undefined : 500} accept={type === "file" ? kind === "contact" ? ".pdf,.jpg,.jpeg,.png,.webp" : ".pdf,.doc,.docx" : undefined} />}
     </label>)}
     {(kind === "walkthrough" || kind === "contact") && <label className="check full"><input type="checkbox" name="Updates" value="yes" /><span>{kind === "walkthrough" ? <>Keep me updated on Blue Heron releases. We never sell your details. See our <Link href="/privacy-policy">privacy policy</Link>.</> : "Send me news on upcoming Blue Heron projects."}</span></label>}
     <button className={"button " + (kind === "journal" ? "light" : "full")} disabled={busy}>{kind === "walkthrough" ? "Request my " + method.toLowerCase() : labels[kind]}</button>

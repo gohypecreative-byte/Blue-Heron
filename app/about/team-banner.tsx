@@ -11,7 +11,7 @@ type TeamSlide = {
 
 const slideDuration = 6000;
 
-export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
+export function TeamBanner({ slides, fullBleed = false, label = "Illustrative team imagery" }: { slides: TeamSlide[]; fullBleed?: boolean; label?: string }) {
   const banner = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -30,19 +30,20 @@ export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
     const timer = window.setInterval(() => {
       if (!visible || document.hidden || reducedMotion.matches) return;
       setActive((index) => (index + 1) % slides.length);
-    }, slideDuration);
+    }, fullBleed ? 7000 : slideDuration);
 
     return () => {
       window.clearInterval(timer);
       observer.disconnect();
     };
-  }, [playing, slides.length]);
+  }, [fullBleed, playing, slides.length]);
 
   return (
     <section
       ref={banner}
       className={styles.banner}
-      aria-label="Illustrative team imagery"
+      data-full-bleed-hero={fullBleed || undefined}
+      aria-label={label}
       aria-roledescription="carousel"
     >
       <div className={styles.slides} aria-live={playing ? "off" : "polite"}>
@@ -56,7 +57,7 @@ export function TeamBanner({ slides }: { slides: TeamSlide[] }) {
               preload={index === 0}
               loading={index === 0 ? undefined : "eager"}
             />
-            <Image src={src} alt="" fill sizes="100vw" loading="eager" className={styles.ambient} />
+            {!fullBleed && <Image src={src} alt="" fill sizes="100vw" loading="eager" className={styles.ambient} />}
           </div>
         ))}
       </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { navigation, register } from "./content";
+import { getLenis } from "./smooth-scroll";
 
 const primaryHrefs = ["/", "/about", "/services", "/interiors", "/projects"];
 const primaryLinks = navigation.filter(([, href]) => primaryHrefs.includes(href));
@@ -39,6 +40,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
     if (!element) return;
 
     const hero = home ? document.querySelector(".air-hero, .home-brand-hero") : null;
+    const sequence = home ? document.querySelector(".home-frame-sequence") : null;
     let lastPosition = Math.max(0, window.scrollY);
     let frame = 0;
 
@@ -50,7 +52,7 @@ function SiteHeader({ pathname }: { pathname: string }) {
       const distance = position - lastPosition;
       // On the home page keep the header in view while the hero is on screen, so the hero's
       // logo can be seen docking into it (home-brand-dock.tsx).
-      const inHero = !!hero && hero.getBoundingClientRect().bottom > 0;
+      const inHero = (hero?.getBoundingClientRect().bottom ?? 0) > 0 || (sequence?.getBoundingClientRect().bottom ?? 0) > 0;
       if (inHero) {
         element.removeAttribute("data-hidden");
         lastPosition = position;
@@ -85,9 +87,11 @@ function SiteHeader({ pathname }: { pathname: string }) {
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = "hidden";
+    getLenis()?.stop();
     document.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = previous;
+      getLenis()?.start();
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);

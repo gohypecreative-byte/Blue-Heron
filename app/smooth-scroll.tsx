@@ -23,14 +23,15 @@ export function SmoothScroll() {
 
     motion.add("(prefers-reduced-motion: no-preference)", () => {
       const scroll = new Lenis({
-        lerp: 0.085,
-        wheelMultiplier: 0.95,
-        touchMultiplier: 1.4,
+        duration: 1.25,
+        easing: (progress) => Math.min(1, 1.001 - 2 ** (-10 * progress)),
+        smoothWheel: true,
         anchors: true,
         stopInertiaOnNavigate: true,
-        prevent: (element) => element.matches("textarea, select"),
+        prevent: (element) => element.matches("textarea, select, [role='dialog'], .career-openings-list"),
       });
       activeLenis = scroll;
+      if (document.querySelector(".header[data-menu-open]")) scroll.stop();
       const tick = (seconds: number) => scroll.raf(seconds * 1000);
       const unsubscribe = scroll.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick, false, true);

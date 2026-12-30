@@ -22,6 +22,13 @@ const homeProjectImages: Partial<Record<string, string>> = {
   windradyne: "home-project-windradyne",
   fishbourne: "home-project-fishbourne",
 };
+const portfolioProjectImages: Partial<Record<string, string>> = {
+  fishbourne: "home-project-fishbourne",
+  dawmere: "portfolio-dawmere",
+  "completed-project-1": "portfolio-completed-1",
+  "completed-project-2": "portfolio-completed-2",
+  "completed-project-3": "portfolio-completed-3",
+};
 const projectPreviewImages: Record<string, string[]> = {
   Current: ["banner-residential"],
   Upcoming: ["journal-card-terraces", "service-residential", "banner-article-bathurst"],
@@ -37,14 +44,14 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
   const showEnquiry = home && active === "Current" && available.length === 3;
   const cardCount = available.length + Number(showEnquiry);
   const shown = Array.from({ length: cardCount }, (_, offset) => (firstCard + offset) % cardCount);
-  const labels = home ? homeProjectFilters : projectFilters.map((item, index) => item + " (" + [8, 3, 2, 3][index] + ")");
+  const labels = home ? homeProjectFilters : projectFilters.map((status) => `${status} projects`);
   const track = useRef<HTMLDivElement>(null);
   return <>
     <div className="section-head">
       {home && <h2>Our projects</h2>}
-      <Filters labels={labels} active={labels.find((label) => label.split(" (")[0] === active) ?? active} onChange={(label) => {
+      <Filters labels={labels} active={home ? active : `${active} projects`} onChange={(label) => {
         setFirstCard(0);
-        setSelection(label.split(" (")[0]);
+        setSelection(label.replace(/ projects$/, ""));
       }} name="Project status" />
     </div>
     {home && cardCount === 0 ? <div className="panel">
@@ -64,16 +71,19 @@ function Projects({ home = false, search }: { home?: boolean; search?: string | 
           </div>
         </article>;
         const previews = projectPreviewImages[project.status] ?? projectPreviewImages.Current;
-        const image = (home ? homeProjectImages[project.slug] : undefined) ?? project.image ?? previews[index % previews.length];
+        const image = (home ? homeProjectImages : portfolioProjectImages)[project.slug] ?? project.image ?? previews[index % previews.length];
         const alt = project.image ? "Illustrative exterior for " + project.name : "Representative architectural image";
         return <article key={project.slug} className="project-card">
-        <div className="project-media"><Photo name={image} alt={alt} sizes={home ? homeProjectImageSizes : portfolioImageSizes} />{!home && <span className="project-status">{project.status}</span>}</div>
+        <div className="project-media">
+          <Photo name={image} alt={alt} sizes={home ? homeProjectImageSizes : portfolioImageSizes} />
+          {!home && <span className="project-status">{project.status}</span>}
+        </div>
         <div className="card-copy">
           <h3>{project.name}</h3><p className="meta">{home ? project.location.split(" · [")[0] : project.location}</p>
           <p>{home && active === "Upcoming" ? "Details coming soon." : project.description}</p>
           <div className="card-actions">
             {(home && active === "Current" ? ["Register interest"] : project.actions).map((action) => {
-              const Action = home && (action === "Register interest" || action === "Register early interest") ? Button : Arrow;
+              const Action = !home || action === "Register interest" || action === "Register early interest" ? Button : Arrow;
               const href = action === "View project" ? "/projects/" + project.slug : registrationFor(project.slug);
               return <Action key={action} href={href}>{action}</Action>;
             })}

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { articles, careers, navigation, promise, register, roles, serviceAnchor, services, servicesIntroduction } from "./content";
+import { articles, careers, navigation, promise, register, serviceAnchor, services, servicesIntroduction } from "./content";
+import { CareerVacancies } from "./careers/vacancies";
 import { ArticleCards, ProjectExplorer, SchemeExplorer } from "./explorers";
 import { EnquiryForm } from "./forms";
 import { SelectionJourney } from "./interiors/selection-journey";
@@ -8,8 +9,19 @@ import { Arrow, Button, Intro, PageHeading, Photo, Section, TextCards } from "./
 import { ServicesSteps } from "./services/services-steps";
 import { ServicesCta } from "./services/services-cta";
 
-function WalkthroughCTA({ title = "Be first to see what’s next", copy = "Register once and we’ll invite you to digital or in-person walkthroughs before each public release." }) {
-  return <Section tone="blue" className="cta"><div><h2>{title}</h2><p>{copy}</p></div><Button href={register} style="light">Register your interest</Button></Section>;
+function WalkthroughCTA() {
+  return (
+    <section className="portfolio-walkthrough blue" aria-labelledby="portfolio-walkthrough-heading">
+      <Photo name="banner-residential" sizes="100vw" />
+      <div className="wrap">
+        <div className="portfolio-walkthrough-copy">
+          <h2 id="portfolio-walkthrough-heading">Be first to see what’s next</h2>
+          <p>Register once and we’ll invite you to digital or in-person walkthroughs before each public release.</p>
+          <Button href={register} style="light">Register your interest</Button>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Services() {
@@ -94,8 +106,28 @@ export function Interiors() {
 
 export function Portfolio() {
   return <>
-    <Intro title="Project portfolio" subtitle="Places we’ve built, are building and will build next"><p className="lead">From terrace homes in Castle Hill to new homes in Bathurst, each project is chosen patiently and delivered precisely.</p></Intro>
-    <Section tone="muted" className="portfolio-section"><ProjectExplorer /></Section><WalkthroughCTA />
+    <div data-full-bleed-hero>
+      <Photo
+        name="banner-project-portfolio"
+        alt="Architectural illustration of contemporary terrace homes with concrete façades and timber screens at dusk"
+        className="portfolio-banner"
+        eager
+        sizes="100vw"
+      />
+    </div>
+    <Section className="portfolio-intro">
+      <PageHeading title="Project portfolio" subtitle="Places we’ve built, are building and will build next" />
+      <div className="portfolio-intro-copy">
+        <p>From terrace homes in Castle Hill to new homes in Bathurst, each project is chosen patiently and delivered precisely.</p>
+        <p>At Anavrin in Castle Hill, we reimagined a single house block as three terrace homes, each with its own walls and roof. Nearby, Cadmore proposes three multi-storey terraces, and Fishbourne is planned near Castle Hill Showground Metro.</p>
+        <p>In Bathurst, Windradyne brings together six new homes, from single-storey French provincial designs to Nordic-inspired façades.</p>
+        <div className="actions">
+          <Button href="/contact">Contact us</Button>
+          <Button href="#project-list" style="outline">View projects</Button>
+        </div>
+      </div>
+    </Section>
+    <Section className="portfolio-section" id="project-list"><ProjectExplorer /></Section><WalkthroughCTA />
   </>;
 }
 
@@ -121,8 +153,26 @@ export function Sell() {
 export function Careers() {
   return <>
     <Section className="hero"><div className="split"><div><PageHeading title="Careers" subtitle="Build something you’re proud to drive past" /><p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p></div><Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" eager quality={90} /></div></Section>
-    <Section tone="muted"><h2>Why join Blue Heron</h2><TextCards items={careers} /></Section>
-    <Section><h2>Current vacancies</h2>{[1, 2].map((number) => <div key={number} className="opening"><div><h3>[Role title]</h3><p>[Location] · [Full-time]</p></div><Arrow href="#expression-of-interest">Apply</Arrow></div>)}<p>Roles we regularly recruit for</p><ul className="tags">{roles.map((role) => <li key={role}>{role}</li>)}</ul></Section>
+    <Section className="careers-benefits">
+      <div className="careers-benefits-heading">
+        <h2>Why join Blue Heron</h2>
+        <p>Work with a hands-on team that develops homes across Sydney and regional NSW, from site acquisition through to handover.</p>
+      </div>
+      <TextCards items={careers} />
+      <div className="careers-benefits-panels">
+        <div className="careers-benefits-panel careers-benefits-photo blue">
+          <Photo name="banner-residential" sizes="(max-width: 760px) 89vw, 44vw" />
+          <h3>Find your next role</h3>
+          <Button href="#career-vacancies" style="light">Explore roles</Button>
+        </div>
+        <div className="careers-benefits-panel careers-benefits-interest">
+          <h3>Interested in joining us?</h3>
+          <p>Tell us what kind of work you’re looking for, and we’ll be in touch when a suitable role comes up.</p>
+          <Arrow href="#expression-of-interest">Send an expression of interest</Arrow>
+        </div>
+      </div>
+    </Section>
+    <CareerVacancies />
     <Section tone="muted" id="expression-of-interest"><div className="narrow"><h2>Send an expression of interest</h2><p>No suitable role listed? Tell us about yourself and we’ll be in touch when something fits.</p><div className="panel"><EnquiryForm kind="careers" /></div></div></Section>
   </>;
 }

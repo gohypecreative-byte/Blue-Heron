@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Button, Section } from "../site";
@@ -35,7 +35,7 @@ export function CareerVacancies() {
       <div className="career-openings-browser">
         <div className="career-openings-list" role="group" aria-labelledby="career-role-list-title">
           <div className="career-openings-list-heading">
-            <h3 id="career-role-list-title">Example positions</h3>
+            <h3 id="career-role-list-title">Available positions</h3>
             <span>{String(roleExamples.length).padStart(2, "0")}</span>
           </div>
           {roleExamples.map((example, index) => (
@@ -50,7 +50,7 @@ export function CareerVacancies() {
           <div aria-live="polite">
             <h3 id="career-role-title">{role.title}</h3>
             <ul className="career-role-meta">
-              <li>On-site</li><li>Full-time</li><li>{role.experience}</li>
+              <li>Location</li><li>Full-time</li><li>{role.experience}</li>
             </ul>
             <h4>About the role</h4>
             <p>{role.description}</p>
@@ -65,7 +65,7 @@ export function CareerVacancies() {
               </div>
             </div>
           </div>
-          <Button href="#expression-of-interest" style="career-role-apply">Express interest in this role</Button>
+          <Button href="#expression-of-interest" style="career-role-apply">Apply for this position ↗</Button>
         </article>
       </div>
       <div className="career-openings-footer">
@@ -73,7 +73,7 @@ export function CareerVacancies() {
           <h3>Can’t find a suitable position?</h3>
           <p>Submit your interest for future opportunities.</p>
         </div>
-        <Button href="#expression-of-interest" style="outline">Register your interest</Button>
+        <Button href="#expression-of-interest">Register your interest</Button>
       </div>
     </Section>
   );

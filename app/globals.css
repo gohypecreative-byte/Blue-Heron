@@ -2810,3 +2810,177 @@ main .home-interiors .interiors-title {
 main .home-interiors .interiors-item h3 {
   font-size: clamp(1.05rem, 1.45vw, 1.38rem);
 }
+
+/* Careers page: Crisp contrast for Current vacancies */
+.career-openings-heading h2,
+.career-openings-detail h3,
+.career-openings-detail h4,
+.career-openings-list button strong,
+.career-openings-footer h3 {
+  color: var(--ink);
+}
+
+/* Careers Current vacancies: Bold uppercase heading + light clean body */
+.career-openings-heading h2 {
+  font-family: var(--site-display-font);
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.career-openings-heading p,
+.career-openings-detail p,
+.career-openings-detail li,
+.career-openings-footer p {
+  font-family: var(--site-display-font);
+  font-weight: 300;
+  text-transform: none;
+  line-height: 1.55;
+}
+
+/* Remove blue active background on left list + unbold right detail headings */
+.career-openings-list button[aria-pressed="true"] {
+  background: #f3f4f6;
+  color: var(--ink);
+  border-left: 3px solid var(--ink);
+}
+
+.career-openings-list button strong,
+.career-openings-detail h3,
+.career-openings-detail h4 {
+  font-weight: 400;
+}
+
+/* Careers footer bar: clean horizontal split */
+.career-openings-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(17, 24, 39, .12);
+}
+
+.career-openings-footer h3 {
+  font-weight: 400;
+  margin: 0 0 .25rem;
+}
+
+.career-openings-footer p {
+  margin: 0;
+}
+
+/* Careers hero section polish */
+main > .intro:has(.photo) {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+}
+
+main > .intro:has(.photo) h1 {
+  font-family: var(--site-display-font);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+  letter-spacing: -0.02em;
+  margin-bottom: .35rem;
+}
+
+main > .intro:has(.photo) .subtitle {
+  font-family: var(--site-display-font);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  color: var(--blue);
+  margin-bottom: 1rem;
+}
+
+main > .intro:has(.photo) .photo {
+  border-radius: 8px;
+  box-shadow: 0 18px 42px rgba(17, 24, 39, .1);
+}
+
+/* Keep Intro / Hero sections transparent so 3D TowerBackground shows through */
+.intro,
+.hero {
+  background: transparent;
+}
+
+/* Transparent navbar over hero section on all pages */
+body > header,
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 0 !important;
+}
+
+/* Blog / Journal page: 80vh full-width 4-slide hero banner */
+.journal-hero-banner {
+  width: 100%;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.journal-hero-banner > section {
+  height: 80vh;
+  min-height: 80vh;
+}
+
+/* Blog / Journal featured section: Premium editorial look */
+.intro.journal {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.intro.journal h1 {
+  font-family: var(--site-display-font);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+  letter-spacing: -0.02em;
+  margin-bottom: .3rem;
+}
+
+.intro.journal .subtitle {
+  font-family: var(--site-display-font);
+  font-weight: 300;
+  color: #6b7280;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.intro.journal .featured {
+  background: var(--white);
+  border: 1px solid rgba(17, 24, 39, .08);
+  border-radius: 12px;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: 0 16px 40px rgba(17, 24, 39, .06);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: center;
+}
+
+.intro.journal .featured .photo {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.intro.journal .featured .photo img {
+  transition: transform .6s ease;
+}
+
+.intro.journal .featured:hover .photo img {
+  transform: scale(1.03);
+}
+
+.intro.journal .featured h2 {
+  font-family: var(--site-display-font);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.85vw, 1.7rem);
+  line-height: 1.2;
+  margin: .5rem 0 .75rem;
+}

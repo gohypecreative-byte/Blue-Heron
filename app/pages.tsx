@@ -8,6 +8,7 @@ import { HomeInteriors } from "./home-interiors";
 import { Arrow, Button, Intro, PageHeading, Photo, Section, TextCards } from "./site";
 import { ServicesSteps } from "./services/services-steps";
 import { ServicesCta } from "./services/services-cta";
+import { TeamBanner } from "./about/team-banner";
 
 function WalkthroughCTA() {
   return (
@@ -152,7 +153,12 @@ export function Sell() {
 
 export function Careers() {
   return <>
-    <Section className="hero"><div className="split"><div><PageHeading title="Careers" subtitle="Build something you’re proud to drive past" /><p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p></div><Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" eager quality={90} /></div></Section>
+    <section className="services-hero-banner" aria-label="Careers hero banner">
+      <Photo name="banner-careers" alt="Illustrative construction team reviewing plans inside a timber-framed home" className="services-hero-img" eager quality={90} sizes="100vw" />
+    </section>
+    <Intro title="Careers" subtitle="Build something you’re proud to drive past">
+      <p className="lead">We’re a hands-on team working across Sydney and regional NSW. If you care about doing things properly, we’d like to hear from you.</p>
+    </Intro>
     <Section className="careers-benefits">
       <div className="careers-benefits-heading">
         <h2>Why join Blue Heron</h2>
@@ -185,7 +191,16 @@ export function Contact() {
 
 export function Journal() {
   const featured = articles[0];
+  const journalSlides = [
+    { src: "/images/banner-residential.webp", alt: "Contemporary architectural residence" },
+    { src: "/images/banner-commercial.webp", alt: "Contemporary commercial architecture" },
+    { src: "/images/why-heron-1.webp", alt: "Concrete and timber residential facade at dusk" },
+    { src: "/images/why-heron-2.webp", alt: "Minimalist travertine and oak interior" },
+  ];
   return <>
+    <div className="journal-hero-banner">
+      <TeamBanner slides={journalSlides} />
+    </div>
     <Section className="intro journal"><PageHeading title="The journal" subtitle="Insights on building, buying and belonging" /><div className="split featured"><Link href={"/blog/" + featured.slug} aria-label={featured.title}><Photo name="banner-journal" alt="Illustrative Sydney street lined with brick terraces" eager quality={90} /></Link><div><div className="eyebrow">Featured · {featured.category}</div><h2><Link href={"/blog/" + featured.slug}>{featured.title}</Link></h2><p>{featured.summary}</p><p className="meta">[Date] · 6 min read</p></div></div></Section>
     <Section tone="muted"><ArticleCards /></Section>
     <Section tone="blue" className="cta"><div><h2>Get the journal in your inbox</h2><p>New articles and early project news, once a month.</p></div><EnquiryForm kind="journal" /></Section>
